@@ -6,29 +6,35 @@ Full derivations, theorems and references: [whitepaper/ITPOK-WHITEPAPER.md](whit
 
 ## Theory in brief
 
-ITPOK verifies a private credential relation by dynamic fiber projection and fresh masking. The circuit partitions a catalog of $N=50{,}050$ Unicode ranks into $H=70$ balanced fibers and requires $L=64$ masked residues per event. For an enrolled credential $K=(k_1,\ldots,k_L)$ and private bijection $d\in S_H$, each turn forms
+ITPOK verifies a private credential relation by dynamic fiber projection and fresh masking. The circuit partitions a catalog of $N=50{,}050$ Unicode ranks into $H=70$ balanced fibers and requires $L=64$ masked residues per event. For an enrolled credential $`K=(k_1,\ldots,k_L)`$ and private bijection $`d\in S_H`$, each turn forms
 
-$$
+
+```math
 y_t=d(c_t(k_t)),\qquad z_t=(y_t+m_t)\bmod H,
-$$
+```
 
-where $c_t$ is the public frame projection and $m_t$ is an independent session mask. Acceptance requires every required turn to match and the calibration check to pass. There is no partial credit.
+
+where $`c_t`$ is the public frame projection and $`m_t`$ is an independent session mask. Acceptance requires every required turn to match and the calibration check to pass. There is no partial credit.
 
 Under uniform enrollment on the balanced catalog, and with a public view that discloses no rank-dependent information before the witness is committed, each complete response is uniform on a domain of size $H^L$. The single-event blind-forgery probability is therefore
 
-$$
+
+```math
 \varepsilon_{\mathrm{blind}}=H^{-L}=70^{-64}\approx8.20\times10^{-119},
 \qquad
 \lambda_{\mathrm{blind}}=L\log_2 H=64\log_2 70\approx392.27\text{ bits}.
-$$
+```
+
 
 For at most $Q$ independent events with fresh masks, the union bound is
 
-$$
-\Pr[\text{at least one forgery}]\le\min(1,Q\cdot 70^{-64}).
-$$
 
-Ideal independent masks for calibration and response occupy $H+L=134$ residues and give an ideal joint guessing exponent $134\log_2 70\approx821.32$ bits. Static credential-and-bijection cardinality is $50{,}050^{64}\cdot 70!\approx6.92\times10^{400}$ (about $1{,}332$ bits). These are configuration counts and guessing bounds under the stated experiment. They are not estimates of wall-clock attack duration.
+```math
+\Pr[\text{at least one forgery}]\le\min(1,Q\cdot 70^{-64}).
+```
+
+
+Ideal independent masks for calibration and response occupy $H+L=134$ residues and give an ideal joint guessing exponent $`134\log_2 70\approx821.32`$ bits. Static credential-and-bijection cardinality is $50{,}050^{64}\cdot 70!\approx6.92\times10^{400}$ (about $1{,}332$ bits). These are configuration counts and guessing bounds under the stated experiment. They are not estimates of wall-clock attack duration.
 
 ## Why information-theoretic proofs differ from computational hardness
 
@@ -39,7 +45,7 @@ Information-theoretic authentication, in the line of Shannon's secrecy systems a
 ITPOK applies that premise to event-bound proof of knowledge inside a secure automated enclave:
 
 1. **Conditional unpredictability.** Theorem 1 of the white paper states that a correct complete response has probability $H^{-L}$ under the listed enrollment and disclosure assumptions. The bound holds for an adversary with unrestricted classical, quantum or AI-assisted computation that is limited to the classical query interface.
-2. **Independence from number-theoretic hardness.** The acceptance predicate uses private projection, modular addition in $\mathbb Z_{70}$ and equality. It exposes no RSA modulus and no public discrete-logarithm instance. Progress on factoring or elliptic-curve discrete logarithms does not change the conditional distribution of the private response.
+2. **Independence from number-theoretic hardness.** The acceptance predicate uses private projection, modular addition in $`\mathbb Z_{70}`$ and equality. It exposes no RSA modulus and no public discrete-logarithm instance. Progress on factoring or elliptic-curve discrete logarithms does not change the conditional distribution of the private response.
 3. **Fresh masking across events.** Theorem 2 gives perfect secrecy of the ideally masked residue vector relative to the unmasked private vector. Independently refreshed masks keep captured prior transcripts from fixing the next valid witness.
 4. **Classical interface vs coherent search.** A remote claimant, including a quantum computer, submits classical witnesses to single-use events. Grover-style coherent search of a fixed target does not apply to that interface; the operative aggregate bound remains $Q\cdot 70^{-64}$.
 
@@ -98,7 +104,7 @@ Add `--json` to any run command for JSON lines. Exit code 0 means that every che
 
 ## What the demonstration shows
 
-- **Acceptance.** The holder's prover answers 64 frames, each with a masked residue in $\mathbb Z_{70}$, and the verifier accepts. The event is then SPENT and its masks are zeroized.
+- **Acceptance.** The holder's prover answers 64 frames, each with a masked residue in $`\mathbb Z_{70}`$, and the verifier accepts. The event is then SPENT and its masks are zeroized.
 - **Single use.** Presenting the same witness again returns `REPLAY`. Presenting it to a new event is refused, because the frames and masks are fresh.
 - **Refusal.** A blind guess and a guess with one symbol wrong are both refused with the same wire token, `DENIED / ceremony_rejected`, so the cause is not revealed.
 - **Rate limiting.** After three failures the holder receives `RATE_LIMITED`.

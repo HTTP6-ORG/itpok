@@ -35,7 +35,7 @@ Let $\mathcal A$ denote the ordered catalog of eligible Unicode code points incl
 | Parameter | Symbol | Value |
 |:---|:---:|---:|
 | Eligible Unicode population | $U$ | 155,666 |
-| Base / padding entries | $N_0$, $N_p$ | 50,000 / 50 |
+| Base / padding entries | $`N_0`$, $`N_p`$ | 50,000 / 50 |
 | Catalog size | $N$ | 50,050 |
 | Number of fibers | $H$ | 70 |
 | Entries per fiber | $N/H$ | 715 |
@@ -47,9 +47,9 @@ Let $\mathcal A$ denote the ordered catalog of eligible Unicode code points incl
 
 *Canonical parameters of ITPOK-UTF8-70F-64L-V1.*
 
-The four disjoint catalog tracks have respective cardinalities $n_i$ and offsets $S_i$:
+The four disjoint catalog tracks have respective cardinalities $`n_i`$ and offsets $`S_i`$:
 
-| Track | $n_i$ | $S_i$ | Entries per fiber |
+| Track | $`n_i`$ | $`S_i`$ | Entries per fiber |
 |:---|---:|---:|---:|
 | Latin / common | 1,400 | 0 | 20 |
 | Other multilingual scripts | 8,400 | 1,400 | 120 |
@@ -62,48 +62,59 @@ The four disjoint catalog tracks have respective cardinalities $n_i$ and offsets
 
 ## 2.1 Dynamic fiber projection
 
-For track $i$, let $j$ be a local rank and $s_{i,t}$ the public start offset in turn $t$. The cyclic position and fiber index are defined by
+For track $i$, let $j$ be a local rank and $`s_{i,t}`$ the public start offset in turn $t$. The cyclic position and fiber index are defined by
 
-$$
+
+```math
 p_{i,t}(j)=(j-s_{i,t})\bmod n_i,\qquad
 c_t(i,j)=\left\lfloor\frac{p_{i,t}(j)}{n_i/H}\right\rfloor. \tag{1}
-$$
+```
 
-Since each $n_i$ is divisible by $H$, every fiber receives precisely $n_i/H$ entries from that track. Summing the contributions gives
 
-$$
+Since each $`n_i`$ is divisible by $H$, every fiber receives precisely $`n_i/H`$ entries from that track. Summing the contributions gives
+
+
+```math
 |c_t^{-1}(q)|=20+120+570+5=715,
 \qquad q\in\mathbb Z_{70}. \tag{2}
-$$
+```
+
 
 Thus, a uniform catalog rank is mapped to each fiber with probability $715/50{,}050=1/70$, for every frame. This balance is a structural property rather than a probabilistic approximation. It holds even when the adversary knows the frame offsets and the entire catalog partition, provided the credential rank remains uniformly unknown.
 
 ## 2.2 Private relation and response
 
-Let $K=(k_1,\ldots,k_L)$ be the enrolled credential and $d\in S_H$ a private permutation of the fiber identifiers. For each turn the honest circuit forms
+Let $`K=(k_1,\ldots,k_L)`$ be the enrolled credential and $`d\in S_H`$ a private permutation of the fiber identifiers. For each turn the honest circuit forms
 
-$$
+
+```math
 y_t=d(c_t(k_t)),\qquad z_t=(y_t+m_t)\bmod H, \tag{3}
-$$
+```
 
-where $m_t$ is the corresponding session mask. A calibration vector $a$ consists of the 70 residues
 
-$$
+where $`m_t`$ is the corresponding session mask. A calibration vector $a$ consists of the 70 residues
+
+
+```math
 a_i=(d(i)+u_i)\bmod H,\quad 0\le i<H, \tag{4}
-$$
+```
 
-where $u_i$ are independent calibration masks in the ideal model. The verifier recovers the candidate permutation and requires equality with its enrolled $d$. The per-turn check is
 
-$$
-b_t=\mathbf 1\!\left\{d^{-1}((z_t-m_t)\bmod H)=c_t(k_t)\right\}. \tag{5}
-$$
+where $`u_i`$ are independent calibration masks in the ideal model. The verifier recovers the candidate permutation and requires equality with its enrolled $d$. The per-turn check is
+
+
+```math
+b_t = \mathbf{1}\lbrace{} d^{-1}((z_t - m_t)\bmod H) = c_t(k_t) \rbrace{}. \tag{5}
+```
+
 
 For a fixed event and enrolled member, each turn admits exactly one valid residue. There are no partial-credit acceptance rules. At the conclusion of all required turns, the completion register $C$, match register $M$ and required-bit mask $R=2^{64}-1$ establish the verdict:
 
-$$
-\mathrm{PASS}\iff (C\mathbin{\&}R)=R\ \land\ (M\mathbin{\&}R)=R
-\ \land\ \mathrm{CAL\_VALID}\ \land\ \neg\mathrm{MALFORMED}. \tag{6}
-$$
+
+```math
+\mathrm{PASS}\iff (C\mathbin{\text{&}}R)=R \land (M\mathbin{\text{&}}R)=R \land \mathrm{CAL\_VALID} \land \neg\mathrm{MALFORMED}. \tag{6}
+```
+
 
 The event and frame admission gates also validate identity, version, expiry and use status. The event is retired after the verdict, including failure. In the proposal the bookend mechanism is deferred because all 64 slots are occupied by required responses.
 
@@ -119,41 +130,49 @@ A configuration count measures the number of possible parameter tuples. Under un
 
 The canonical design samples the 64 credential ranks independently. The catalog contains distinct code points, but the credential positions are not required to contain mutually distinct ranks. The number of ordered credentials, with repetition permitted, is consequently
 
-$$
+
+```math
 \begin{aligned}
 |\mathcal K|&=N^L=50{,}050^{64}\\
 &\approx5.779114\times10^{300},\\
 \log_2|\mathcal K|&=64\log_2(50{,}050)=999.1093.
 \end{aligned} \tag{7}
-$$
+```
+
 
 If padding ranks are excluded from enrollment, the space becomes $50{,}000^{64}\approx5.421011\times10^{300}$, or 999.0170 bits. Balanced sampling must then be checked for the reduced eligible set; it does not follow automatically from balance of the full catalog. If all 64 credential ranks must be different, the falling factorial gives
 
-$$
+
+```math
 (N)_{64}=\frac{50{,}050!}{49{,}986!}
 \approx5.550864\times10^{300}, \tag{8}
-$$
+```
+
 
 or 999.0511 bits. This last policy changes the independence assumption of the authentication theorem and requires its own analysis. Throughout the principal calculation we use the canonical independent-rank model.
 
 ## 3.2 Private permutation and combined static configurations
 
-The private mapping is a bijection of a set of 70 fiber identifiers. Its configuration space is exactly the symmetric group $S_{70}$, of cardinality
+The private mapping is a bijection of a set of 70 fiber identifiers. Its configuration space is exactly the symmetric group $`S_{70}`$, of cardinality
 
-$$
+
+```math
 \begin{aligned}
 |S_{70}|&=70!=\prod_{j=1}^{70}j\\
 &\approx1.197857\times10^{100},\\
 \log_2(70!)&=332.4533.
 \end{aligned} \tag{9}
-$$
+```
+
 
 The distinction between $70!$ and $70^{70}$ matters: the latter counts arbitrary functions, including non-bijective ones. Under independent uniform enrollment of $K$ and $d$, the joint static space is
 
-$$
+
+```math
 \boxed{|\mathcal K\times S_{70}|=50{,}050^{64}\cdot70!
 \approx6.922553\times10^{400}} \tag{10}
-$$
+```
+
 
 with maximum joint entropy $999.1093+332.4533=1{,}331.5625$ bits. This is the full static credential-and-mapping enumeration.
 
@@ -161,36 +180,44 @@ with maximum joint entropy $999.1093+332.4533=1{,}331.5625$ bits. This is the fu
 
 A larger eligible alphabet increases the number of possible catalog configurations. Without track restrictions, choosing an unordered 50,050-element catalog from the 155,666 eligible code points specified in Section 2 gives
 
-$$
+
+```math
 C_{\mathrm{any}}=\binom{155{,}666}{50{,}050}
 =\frac{155{,}666!}{50{,}050!\,105{,}616!}, \tag{11}
-$$
+```
+
 
 or about 141,029.00 bits of selection capacity. The four-track generator uses the more specific selection model below.
 
 The recommended generator fixes certain inclusions: 94 graphic ASCII characters, 3,051 named-script characters and 779 kana/Bopomofo characters. For its four stated pools, the number of base selections consistent with these fixed inclusions is
 
-$$
+
+```math
 \begin{aligned}
 C_{\mathrm{base}}={}&\binom{8{,}840}{1{,}276}
 \binom{27{,}686}{5{,}339}\\
 &\times\binom{114{,}032}{39{,}111}
 \binom{1{,}184}{350}. 
 \end{aligned} \tag{12}
-$$
+```
+
 
 The remaining eligible entries supply the distinct, flagged padding symbols:
 
-$$
+
+```math
 C_{\mathrm{pad}}=\binom{7{,}564}{30}
 \binom{22{,}347}{10}\binom{74{,}921}{10}. \tag{13}
-$$
+```
+
 
 If all entries, including the flagged pads, can be placed in arbitrary rank order within each track, the number of orderings is
 
-$$
+
+```math
 P_{\mathrm{order}}=1{,}400!\,8{,}400!\,39{,}900!\,350!. \tag{14}
-$$
+```
+
 
 The logarithms of these three factors are 131,639.1633, 541.5787, and 664,751.1407 bits respectively. Their product is approximately $2.518879\times10^{239900}$ distinguishable catalog configurations, or 796,931.8827 bits of capacity. The count is defined over the stated eligible pools, prescribed selections and arbitrary within-track ordering, including distinct base and flagged padding entries.
 
@@ -200,49 +227,59 @@ Catalog diversity expands the enrollment and representation space. The verificat
 
 Each frame has four possible starting offsets, selected from domains of sizes 1,400, 8,400, 39,900 and 350. The total number of offset tuples is
 
-$$
+
+```math
 |\mathcal F|=1{,}400\cdot8{,}400\cdot39{,}900\cdot350
 =164{,}228{,}400{,}000{,}000. \tag{15}
-$$
+```
+
 
 For 64 independent frames, the ordered sequence space is
 
-$$
+
+```math
 |\mathcal F|^{64}\approx6.147362\times10^{909},\qquad
 \log_2|\mathcal F|^{64}=3{,}022.2526. \tag{16}
-$$
+```
+
 
 This public challenge space provides extensive variation in the rank-to-fiber relation, while the response space is evaluated conditional on the disclosed challenge offsets.
 
 ## 3.5 Masking configurations and the full ideal secret space
 
-The ideal event has 70 calibration masks and 64 response masks, each independently uniform in $\mathbb Z_{70}$. Consequently,
+The ideal event has 70 calibration masks and 64 response masks, each independently uniform in $`\mathbb Z_{70}`$. Consequently,
 
-$$
+
+```math
 |\mathcal E|=70^{134}\approx1.750400\times10^{247},\qquad
 \log_2|\mathcal E|=821.3239. \tag{17}
-$$
+```
+
 
 The binary encoding occupies 938 bits, but the entropy is smaller because only 70 of the 128 possible seven-bit values are valid. Under the independent ideal sampling model the credential, permutation and masks have the following joint cardinality:
 
-$$
+
+```math
 \begin{aligned}
 \Omega&=50{,}050^{64}\cdot70!\cdot70^{134}\\
 &\approx1.211724\times10^{648},\\
 \log_2\Omega&=2{,}152.8865.
 \end{aligned} \tag{18}
-$$
+```
+
 
 Including the catalog factors in equations (12)–(14) yields the expanded configuration count
 
-$$
+
+```math
 C_{\mathrm{base}}C_{\mathrm{pad}}P_{\mathrm{order}}\,\Omega
 \approx3.052186\times10^{240548}, \tag{19}
-$$
+```
+
 
 or 799,084.7692 bits of configuration capacity. This is a count of distinct ideal parameter tuples under the specified assumptions, excluding opening nonces, tape keys, public frames and cosmetic labels. The count characterizes ideal configuration capacity; the entropy realized by minting follows from its actual independent entropy inputs.
 
-| Space | Cardinality | $\log_2$ cardinality |
+| Space | Cardinality | $`\log_2`$ cardinality |
 |:---|:---|---:|
 | Credential $K$ | $5.779114\times10^{300}$ | 999.11 |
 | Bijection $d$ | $1.197857\times10^{100}$ | 332.45 |
@@ -265,91 +302,109 @@ A cryptographic mechanism is information-theoretically secure with respect to a 
 
 Let $W$ denote the required response and $V$ the adversary's view, including public challenges, any permitted transcript history and auxiliary information. Define the conditional guessing probability and its associated average conditional min-entropy by
 
-$$
+
+```math
 P_{\mathrm{guess}}(W\mid V)=\sum_v\Pr[V=v]\max_w\Pr[W=w\mid V=v],
 \quad H_\infty(W\mid V)=-\log_2 P_{\mathrm{guess}}(W\mid V). \tag{20}
-$$
+```
+
 
 For a uniform $W$ independent of $V$, the guessing probability is simply the inverse of its cardinality. This is stronger than an assertion that a particular brute-force algorithm is slow: no computation on $V$, classical or quantum, can create information that is absent from the conditional distribution. For any view with a known worst-case upper bound on the maximum conditional probability, that bound can also be applied to adaptive trials.
 
 ## 4.1 Theorem 1: single-event blind-response bound
 
-**Assumptions.** The enrolled ranks $k_1,\ldots,k_L$ are independently uniform on the complete balanced catalog. Frame generation, permutation selection and mask generation are independent of those ranks. Before the adversary commits its response, the public view discloses no rank-dependent information, and the interface does not provide a proving oracle, per-turn correctness feedback, or another means of obtaining the valid witness. An adversary is allowed arbitrary computation but interacts through classical messages. For the conservative bound, successful calibration is granted to the adversary.
+**Assumptions.** The enrolled ranks $`k_1,\ldots,k_L`$ are independently uniform on the complete balanced catalog. Frame generation, permutation selection and mask generation are independent of those ranks. Before the adversary commits its response, the public view discloses no rank-dependent information, and the interface does not provide a proving oracle, per-turn correctness feedback, or another means of obtaining the valid witness. An adversary is allowed arbitrary computation but interacts through classical messages. For the conservative bound, successful calibration is granted to the adversary.
 
 **Claim.** The probability of a correct complete response is $H^{-L}$, and the probability of an accepted event is at most $H^{-L}$.
 
-**Proof.** Condition on the public frame sequence, the permutation $d$, the mask sequence $m$, and any independent auxiliary information. From equation (2), for every $q\in\mathbb Z_H$,
+**Proof.** Condition on the public frame sequence, the permutation $d$, the mask sequence $m$, and any independent auxiliary information. From equation (2), for every $`q\in\mathbb Z_H`$,
 
-$$
+
+```math
 \Pr[c_t(k_t)=q]=\frac{N/H}{N}=\frac1H. \tag{21}
-$$
+```
 
-A bijective mapping and addition by a fixed element of a finite cyclic group preserve uniformity. Therefore, each $W_t=d(c_t(k_t))+m_t\pmod H$ is uniform. The independent credential positions give
 
-$$
+A bijective mapping and addition by a fixed element of a finite cyclic group preserve uniformity. Therefore, each $`W_t=d(c_t(k_t))+m_t\pmod H`$ is uniform. The independent credential positions give
+
+
+```math
 \Pr[W=w]=\prod_{t=1}^{L}\Pr[W_t=w_t]=H^{-L}. \tag{22}
-$$
+```
+
 
 This statement holds for every fixed choice of the independently generated frame, permutation and mask variables. Averaging over those choices preserves the uniform distribution conditional on the permitted public view. An arbitrary response strategy, including randomized strategies, consequently has the same probability of guessing $W$. Admission, calibration and other restrictions can only reduce its probability of acceptance. $\square$
 
 For $H=70$ and $L=64$:
 
-$$
+
+```math
 \begin{aligned}
 M_{\mathrm{response}}&=70^{64}\approx1.219760488\times10^{118},\\
 \varepsilon_{\mathrm{blind}}&=\frac1{70^{64}}\approx8.198331\times10^{-119},\\
 \lambda_{\mathrm{blind}}&=-\log_2\varepsilon_{\mathrm{blind}}\\
 &=64\log_2(70)=392.2741\ \text{bits}.
 \end{aligned} \tag{23}
-$$
+```
+
 
 The theorem is unconditional within its defined single-event experiment: even a deterministic choice of masks preserves the first blind-guess probability when the independent enrollment distribution and public-view conditions hold. The next theorem supplies an independently refreshed mask construction for protecting responses across events.
 
 ## 4.2 Theorem 2: ideal masked-transcript secrecy
 
-Consider the ideal mask model in which the entire vector $E=(u,m)$ is uniform on $\mathbb Z_H^{H+L}$, independent of the private unmasked vector $Y=(d(0),\ldots,d(H-1),y_1,\ldots,y_L)$ and of the public frame data. The combined witness is $Z=Y+E$ with componentwise modular addition. For every possible $y,z$ and fixed public frame sequence $\Phi=f$,
+Consider the ideal mask model in which the entire vector $E=(u,m)$ is uniform on $`\mathbb Z_H^{H+L}`$, independent of the private unmasked vector $`Y=(d(0),\ldots,d(H-1),y_1,\ldots,y_L)`$ and of the public frame data. The combined witness is $Z=Y+E$ with componentwise modular addition. For every possible $y,z$ and fixed public frame sequence $\Phi=f$,
 
-$$
+
+```math
 \begin{aligned}
 \Pr[Z=z\mid Y=y,\Phi=f]&=\Pr[E=z-y\mid Y=y,\Phi=f]\\
 &=H^{-(H+L)}.
 \end{aligned} \tag{24}
-$$
+```
+
 
 The distribution of the masked values is independent of the unmasked values. In the sense of Shannon [1], the modular masking therefore provides perfect secrecy for the masked vector:
 
-$$
+
+```math
 I(Y;Z\mid \Phi)=0. \tag{25}
-$$
+```
+
 
 If masks are also independently generated for every new event and remain secret relative to the attacker, the same reasoning gives uniformity of the future masked response even in the presence of captured prior honest transcripts. The enclave design extends this protection by defining a public view that consists of independent challenge metadata, masked responses and a terminal verdict.
 
 When an uninformed adversary must guess both the calibration vector and the credential response vector before seeing either, the ideal joint witness has cardinality $H^{H+L}$ and its guessing probability is
 
-$$
+
+```math
 \begin{aligned}
 \varepsilon_{\mathrm{joint}}&=70^{-134}\approx5.712979\times10^{-248},\\
 \lambda_{\mathrm{joint}}&=134\log_2(70)=821.3239\ \text{bits}.
 \end{aligned} \tag{26}
-$$
+```
 
-The joint-witness experiment requires the entire calibration-and-response vector to be submitted before a terminal verdict, with independent secret masks for both components. The conservative 392-bit response theorem grants calibration to the adversary, yielding a separately established baseline. The ideal mask construction consumes $134\log_2 70=821.3239$ bits of fresh independent entropy per event. A secure automated enclave realizes this model through a trusted source of randomness and controlled access to the mask state, shared only within the authorized proving and verifying boundary.
+
+The joint-witness experiment requires the entire calibration-and-response vector to be submitted before a terminal verdict, with independent secret masks for both components. The conservative 392-bit response theorem grants calibration to the adversary, yielding a separately established baseline. The ideal mask construction consumes $`134\log_2 70=821.3239`$ bits of fresh independent entropy per event. A secure automated enclave realizes this model through a trusted source of randomness and controlled access to the mask state, shared only within the authorized proving and verifying boundary.
 
 ## 4.3 Multiple events and adaptive attacks
 
 Suppose the adversary may complete at most $Q$ events. If the conditional success probability for each event, given the preceding adversarial view and prior failures, is at most $\varepsilon=H^{-L}$, then the union bound implies
 
-$$
+
+```math
 \Pr[\text{at least one forgery}]\le\min(1,Q\varepsilon). \tag{27}
-$$
+```
+
 
 For independent freshly masked targets and unrestricted blind guessing within the stated experiment, the exact probability after $Q$ trials is $1-(1-\varepsilon)^Q$. It is at most $Q\varepsilon$. With a fixed uniformly enrolled credential, the same union bound holds for a sequence of adaptive blind attempts if all non-verdict observations are independent of the credential along the all-failure path: fixing the adversary's coins and the independent server randomness determines that path's guesses, and each candidate event has an acceptance set of prior probability at most $H^{-L}$. The first success must belong to their union. The enclave interface maintains that independence through its controlled disclosure policy.
 
 A convenient expression for the remaining upper-bound exponent is
 
-$$
+
+```math
 \lambda_Q=\max(0,L\log_2H-\log_2Q). \tag{28}
-$$
+```
+
 
 | Maximum attempts $Q$ | Upper bound $Q\cdot70^{-64}$ | Remaining exponent |
 |---:|---:|---:|
@@ -370,10 +425,12 @@ The proposal enforces one presentation per frame and one terminal verdict per ev
 
 Complexity classes describe families of problems as input sizes grow; a fixed 70-fiber circuit has a fixed finite operation count. For the generalized family parameterized by $H$ and $L$, verification given the private state and witness consists of table lookup, integer modular arithmetic, comparison and conjunction. With fixed-width ranks and indexed lookup, its core computation uses
 
-$$
+
+```math
 T_{\mathrm{verify}}(H,L)=O(H+L),\qquad
 S_{\mathrm{core}}(H,L)=O(H+L). \tag{29}
-$$
+```
+
 
 The space bound here covers the credential, permutation, masks and bit registers, not storage of the Unicode catalog or the replay database. Catalog processing or storage can add $O(N)$ entries, and a scalable implementation must account for arithmetic bit widths, transcript parsing, state persistence and random sampling. Rejection sampling has bounded expected cost rather than a fixed worst-case number of draws. A secret-independent scan of all mapping entries can increase verification to $O(HL+H^2)$ elementary operations. All of these ordinary verification operations are polynomial in the explicit representation size, and the deterministic, fully specified acceptance predicate is decidable in P.
 
@@ -397,12 +454,14 @@ Dan Boneh's 1998 study of the decisional Diffie–Hellman (DDH) problem [6] dist
 
 ## 6.1 RSA and factoring-based cryptography
 
-The original RSA construction [4] uses an integer modulus $n=pq$ from private primes. The public exponent $e$ and private exponent $d_{\mathrm{RSA}}$ are related by $ed_{\mathrm{RSA}}\equiv1\pmod{\lambda(n)}$. Factoring the modulus gives the information needed to recover the private-key operation. The best known general-purpose classical factoring methods have subexponential asymptotic complexity; the general number field sieve is commonly expressed as
+The original RSA construction [4] uses an integer modulus $n=pq$ from private primes. The public exponent $e$ and private exponent $`d_{\mathrm{RSA}}`$ are related by $`ed_{\mathrm{RSA}}\equiv1\pmod{\lambda(n)}`$. Factoring the modulus gives the information needed to recover the private-key operation. The best known general-purpose classical factoring methods have subexponential asymptotic complexity; the general number field sieve is commonly expressed as
 
-$$
-L_n\!\left[\tfrac13,(64/9)^{1/3}\right],\qquad
-L_n[\alpha,c]=\exp\!\left((c+o(1))(\ln n)^\alpha(\ln\ln n)^{1-\alpha}\right). \tag{30}
-$$
+
+```math
+L_n\left[\tfrac13,(64/9)^{1/3}\right],\qquad
+L_n[\alpha,c]=\exp\left((c+o(1))(\ln n)^\alpha(\ln\ln n)^{1-\alpha}\right). \tag{30}
+```
+
 
 The modulus bit length is therefore not the security exponent. NIST SP 800-57 Part 1, Table 2, assigns RSA-2048 approximately 112 bits of classical security, RSA-3072 approximately 128 bits, and RSA-15360 approximately 256 bits [7]. These are estimated computational strengths, not information-theoretic impossibility results. Factoring is a sufficient route to recovery of the RSA private key; the security of every RSA-based scheme is not proven equivalent to factoring. Boneh’s 1999 survey [8] documents attacks exploiting mathematical choices and implementation errors, and Boneh and Venkatesan [9] examine the limits of algebraic reductions from factoring to breaking low-exponent RSA. Their result does not itself constitute an efficient attack on RSA, but it underscores the need to distinguish an assumed hardness problem from a proven security equivalence.
 
@@ -412,15 +471,17 @@ ITPOK exposes no analogous public composite modulus. Its acceptance equation inv
 
 For an elliptic-curve public key $Q=xG$, the private scalar $x$ can be recovered by solving the discrete logarithm problem in the group generated by $G$. For well-chosen groups, a generic attack using Pollard's rho method has expected work on the order of the square root of the group order. A 256-bit group therefore offers about 128 bits of classical generic security; a 384-bit group offers about 192 bits [7].
 
-ITPOK's arithmetic is performed in $\mathbb Z_{70}$, a small cyclic group whose arithmetic is trivial to invert. Its claimed security does not derive from the difficulty of arithmetic in that group. Rather, a correct sequence is unpredictable when the necessary credential information or masks remain undisclosed. The difference is one of security model, not an assertion that the individual modular operations are harder than elliptic-curve operations.
+ITPOK's arithmetic is performed in $`\mathbb Z_{70}`$, a small cyclic group whose arithmetic is trivial to invert. Its claimed security does not derive from the difficulty of arithmetic in that group. Rather, a correct sequence is unpredictable when the necessary credential information or masks remain undisclosed. The difference is one of security model, not an assertion that the individual modular operations are harder than elliptic-curve operations.
 
 ## 6.3 Quantifying the difference in exponents
 
 To compare numerical scale, let $b$ be a conventional reference security exponent. The ratio between the ideal ITPOK blind-response domain and $2^b$ is
 
-$$
+
+```math
 R(b)=\frac{70^{64}}{2^b}=2^{392.2741-b}. \tag{31}
-$$
+```
+
 
 | Conventional reference | Classical bits $b$ | Difference in bits | Numerical ratio $R(b)$ |
 |:---|---:|---:|---:|
@@ -462,7 +523,7 @@ The security of a computational primitive is evaluated against the strongest kno
 
 On 28 July 2026, Anthropic reported that its Claude Mythos Preview system helped discover an improved cryptanalytic attack against HAWK, a candidate post-quantum signature scheme, and an attack on a reduced-round variant of AES [20]. The company reported a 200–800-fold improvement over previous attacks on the reduced-round AES target. The research concerns HAWK and a deliberately reduced variant of AES; it demonstrates the ability of AI systems to discover new algorithmic techniques against specific computational structures.
 
-On 25 November 2026, Google Research published Cogentic-generated research papers, including a claimed unconditional expected-time bound of $L_n[1/3,105]$ for integer factorization and a study of discrete logarithms in finite fields of fixed characteristic [21]. The factoring result, as presented, is a subexponential asymptotic claim with a large constant, accompanied by an announced future release of a formalization. The result illustrates the movement of the mathematical frontier through automated research. Its stated scope is an algorithmic complexity bound, rather than a demonstrated practical factorization of a deployed RSA-2048 modulus.
+On 25 November 2026, Google Research published Cogentic-generated research papers, including a claimed unconditional expected-time bound of $`L_n[1/3,105]`$ for integer factorization and a study of discrete logarithms in finite fields of fixed characteristic [21]. The factoring result, as presented, is a subexponential asymptotic claim with a large constant, accompanied by an announced future release of a formalization. The result illustrates the movement of the mathematical frontier through automated research. Its stated scope is an algorithmic complexity bound, rather than a demonstrated practical factorization of a deployed RSA-2048 modulus.
 
 In November 2026, public discussion also included speculation concerning a possible polynomial-time factoring breakthrough at frontier AI laboratories. Scott Aaronson discussed the rumors on 24 November and subsequently clarified that his confidence concerned developments falling short of factoring in P [22]. The independent Cryptography Incident Review Group, whose membership includes Dan Boneh, publicly established a mechanism for advising on disclosure and cryptographic resilience [23]. As of 30 November its public site listed a forthcoming statement. The published record therefore distinguishes confirmed cryptanalytic research from prospective announcements.
 
@@ -482,16 +543,20 @@ In ITPOK, the accepted response is a finite sequence of projected and masked res
 
 Grover's algorithm supplies a quadratic speedup for unstructured search with coherent access to a reversible quantum oracle [15]. For a fixed hidden target and such an oracle, the corresponding ideal search count is
 
-$$
-\Theta\!\left(\sqrt{70^{64}}\right)=\Theta(70^{32})
+
+```math
+\Theta\left(\sqrt{70^{64}}\right)=\Theta(70^{32})
 =\Theta(2^{196.1371}). \tag{32}
-$$
+```
+
 
 The secure automated enclave considered here admits classical messages, consumes events and releases a terminal classical verdict. Its interface is defined as an event-bound classical verification channel. A quantum computer operating as a remote claimant selects a classical response from its observations, just as an unbounded classical strategy does. Theorem 1 and the fresh-mask construction of Theorem 2 then imply
 
-$$
+
+```math
 \Pr[\text{remote quantum forgery in }Q\text{ events}]\le\min(1,Q\,70^{-64}). \tag{33}
-$$
+```
+
 
 This result is equally applicable to an AI-assisted adversary, a classical supercomputer or a quantum computer connected through the same interface. The underlying argument is the independence of the target from the available pre-verdict information. All transformations and computations on that view preserve the optimal guessing bound; unlimited computation on independent information cannot establish a correlation with the hidden target.
 
@@ -527,9 +592,11 @@ The ideal secure-enclave construction uses fresh independent secret randomness a
 
 For a deterministic generator expanding seed $S$ into $E=G(S)$, the entropy relationship is
 
-$$
+
+```math
 H(E\mid\text{public nonce})\le H(S)\le256\ \text{bits}, \tag{34}
-$$
+```
+
 
 where $H(\cdot)$ denotes Shannon entropy. ChaCha20 supplies computational pseudorandomness with its specified 256-bit key [18]. The ideal enclave supplies the independently sampled $134$ residues required by Theorem 2 from a trusted entropy source, with unbiased sampling and protected state. This realizes the 821.32-bit ideal mask space directly.
 
@@ -541,11 +608,13 @@ A one-turn scoring slice supports testing of the invariant that exactly one resi
 
 For a balanced catalog and independent required response positions, the conservative blind-response exponent scales as
 
-$$
-\lambda(H,L)=L\log_2H. \tag{35}
-$$
 
-The minimum number of positions needed for a desired exponent $b$ is $L_{\min}=\lceil b/\log_2H\rceil$. The catalog size contributes to credential configuration entropy, $L\log_2N$, but at fixed $H,L$ does not increase the number of response residues. Thus a larger alphabet and a longer credential have different effects on effective response-guessing strength.
+```math
+\lambda(H,L)=L\log_2H. \tag{35}
+```
+
+
+The minimum number of positions needed for a desired exponent $b$ is $`L_{\min}=\lceil b/\log_2H\rceil`$. The catalog size contributes to credential configuration entropy, $`L\log_2N`$, but at fixed $H,L$ does not increase the number of response residues. Thus a larger alphabet and a longer credential have different effects on effective response-guessing strength.
 
 | Fibers $H$ | Positions $L$ | Ideal blind-response exponent |
 |---:|---:|---:|
@@ -610,7 +679,7 @@ The design thus offers a clear mathematical foundation for secure automated encl
 
 [20] Anthropic, Frontier Red Team (2026, July 28). Discovering cryptographic weaknesses with Claude. [anthropic.com/research/discovering-cryptographic-weaknesses](https://www.anthropic.com/research/discovering-cryptographic-weaknesses).
 
-[21] Google Research / Cogentic (2026, November 25). Unconditional Integer Factorization in Time $L_N[1/3,O(1)]$; Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time. *Cogentic Research Papers*, research repository. [Repository and papers](https://github.com/google-research/google-research/tree/master/cogentic_research_papers).
+[21] Google Research / Cogentic (2026, November 25). Unconditional Integer Factorization in Time $`L_N[1/3,O(1)]`$; Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time. *Cogentic Research Papers*, research repository. [Repository and papers](https://github.com/google-research/google-research/tree/master/cogentic_research_papers).
 
 [22] Aaronson, S. (2026, November 24, with subsequent clarification). I've been drinking wine in my kitchen, comment 23. *Shtetl-Optimized*. [Original discussion](https://scottaaronson.blog/?p=10362).
 
