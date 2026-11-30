@@ -1,11 +1,10 @@
----
-title: "Information-Theoretic Proof of Knowledge by Dynamic Fiber Projection"
-subtitle: "Combinatorial security, query complexity, and the comparative cryptographic strength of ITPOK-UTF8-70F-64L-V1"
-author: "Frank Dylan Rosario; Dr. Lin Wang; Dr. Octavia Sulea; Dr. Francisco Perez; Dr. Taher Elgamal; Dr. Lucas Root"
-affiliation: "Research Labs, ENI6MA and Rosario Cybernetics"
-date: "30 November 2026 | Technical White Paper"
-lang: en-US
----
+# Information-Theoretic Proof of Knowledge by Dynamic Fiber Projection
+
+**Combinatorial security, query complexity, and the comparative cryptographic strength of ITPOK-UTF8-70F-64L-V1**
+
+Frank Dylan Rosario; Dr. Lin Wang; Dr. Octavia Sulea; Dr. Francisco Perez; Dr. Taher Elgamal; Dr. Lucas Root  
+Research Labs, ENI6MA and Rosario Cybernetics  
+30 November 2026 | Technical White Paper
 
 # Abstract
 
@@ -16,8 +15,6 @@ The full idealized configuration space has cardinality approximately $3.05\times
 The central verification theorem establishes a response domain of $70^{64}\approx1.22\times10^{118}$ and a single-event blind-forgery probability of $70^{-64}\approx8.20\times10^{-119}$, equivalent to approximately **392 bits of guessing resistance**. Fresh independent secret masks sustain this bound across events; the complete masked calibration-and-response witness provides an ideal 821-bit guessing exponent. The 392-bit response domain is approximately $1.05\times10^{41}$ times larger than a 256-bit reference space. Within the defined isolated-enclave experiment, these probabilities are independent of improvements in factoring, discrete logarithms, Shor's algorithm, and AI-assisted computational cryptanalysis. Verification is polynomial-time. The paper derives the configuration counts and security theorems, specifies the enclave security boundary, and characterizes the proof-of-knowledge research architecture.
 
 **Keywords:** information-theoretic proof of knowledge; conditional min-entropy; dynamic fiber projection; secure automated enclaves; quantum query complexity; AI-assisted cryptanalysis; ENI6MA.
-
-\newpage
 
 # 1. Introduction
 
@@ -47,7 +44,8 @@ Let $\mathcal A$ denote the ordered catalog of eligible Unicode code points incl
 | Calibration residues | | 70 |
 | Session-mask residues | $H+L$ | 134 |
 
-: Canonical parameters of ITPOK-UTF8-70F-64L-V1.
+
+*Canonical parameters of ITPOK-UTF8-70F-64L-V1.*
 
 The four disjoint catalog tracks have respective cardinalities $n_i$ and offsets $S_i$:
 
@@ -59,7 +57,8 @@ The four disjoint catalog tracks have respective cardinalities $n_i$ and offsets
 | Single-code-point emoji | 350 | 49,700 | 5 |
 | **Total** | **50,050** | | **715** |
 
-: Balanced track geometry. Every frame retains the same number of entries in every fiber.
+
+*Balanced track geometry. Every frame retains the same number of entries in every fiber.*
 
 ## 2.1 Dynamic fiber projection
 
@@ -110,7 +109,7 @@ The event and frame admission gates also validate identity, version, expiry and 
 
 The following diagram summarizes the functional path through the private verification relation.
 
-![Balanced projection, private permutation, additive mask and aggregate verification.](itpok-architecture.png){width=95%}
+![Balanced projection, private permutation, additive mask and aggregate verification.](itpok-architecture.png)
 
 # 3. Exact combinatorial configuration spaces
 
@@ -255,7 +254,8 @@ or 799,084.7692 bits of configuration capacity. This is a count of distinct idea
 | Public frame sequence | $6.147362\times10^{909}$ | 3,022.25 |
 | Accepted response search domain | $1.219760\times10^{118}$ | **392.27** |
 
-: Combinatorial inventory. The expanded joint configuration counts the ideal parameter tuples; the final row supplies the conservative blind-response exponent in Section 4.
+
+*Combinatorial inventory. The expanded joint configuration counts the ideal parameter tuples; the final row supplies the conservative blind-response exponent in Section 4.*
 
 A single frame maps 715 ranks into each fiber. Even with knowledge of $d$ and the masks, a complete correct 64-residue response corresponds to $715^{64}$ possible credential vectors for that frame sequence. This many-to-one projection explains why the adversary need not recover the entire 999-bit credential to satisfy a 392-bit response predicate. Recovering the underlying credential and obtaining unauthorized acceptance are distinct cryptanalytic objectives.
 
@@ -359,11 +359,10 @@ $$
 | $10^9$ | $8.20\times10^{-110}$ | 362.38 |
 | $10^{12}$ | $8.20\times10^{-107}$ | 352.41 |
 
-: Aggregate blind-forgery bounds in the applicable model, not estimates of physical attack duration.
+
+*Aggregate blind-forgery bounds in the applicable model, not estimates of physical attack duration.*
 
 The proposal enforces one presentation per frame and one terminal verdict per event. Rate limits, expiry, persistent event consumption and suppression of intermediate correctness data are therefore mathematically relevant controls. They constrain the query interface through which the adversary can acquire information. Claimant-bound admission protects the availability of other parties’ events while maintaining single-use verification.
-
-\newpage
 
 # 5. Computational and query complexity
 
@@ -432,9 +431,10 @@ $$
 | 384-bit ideal guessing reference | 384 | 8.27 | $3.096\times10^2$ |
 | 512-bit ideal guessing reference | 512 | -119.73 | $9.097\times10^{-37}$ |
 
-: Numerical exponent comparisons. Conventional algorithm estimates are from NIST SP 800-57 [7]; ideal guessing references are mathematical benchmarks, not algorithm recommendations.
 
-![Numerical comparison of conventional computational-security estimates and ideal ITPOK guessing exponents. The metrics are not interchangeable.](itpok-exponents.png){width=96%}
+*Numerical exponent comparisons. Conventional algorithm estimates are from NIST SP 800-57 [7]; ideal guessing references are mathematical benchmarks, not algorithm recommendations.*
+
+![Numerical comparison of conventional computational-security estimates and ideal ITPOK guessing exponents. The metrics are not interchangeable.](itpok-exponents.png)
 
 Relative to a 128-bit reference, the ITPOK response space is approximately $3.58\times10^{79}$ times larger; relative to a 256-bit reference, it is approximately $1.05\times10^{41}$ times larger. These ratios quantify the difference in numerical spaces. The private verifier measures online event guesses, while conventional public-key security estimates measure computational work.
 
@@ -508,7 +508,8 @@ The ideal enclave is defined by a private credential and permutation, independen
 | Grover's algorithm | Coherent search oracle | Classical, single-use event interface with bound $Q\,70^{-64}$ |
 | AI-assisted mathematical discovery | Algorithmic structure and implementation behavior | Uniform conditional target and private, aggregate verification |
 
-: Attack-model comparison for the ideal isolated enclave. The theorem applies to the defined private-state, authorized-prover and classical-interface experiment.
+
+*Attack-model comparison for the ideal isolated enclave. The theorem applies to the defined private-state, authorized-prover and classical-interface experiment.*
 
 The resulting architectural advantage is independence from the computational frontier for the core guessing experiment. Its mathematical guarantee is grounded in information unavailable to the adversary, rather than a prediction about the future efficiency of cryptanalysis.
 
@@ -557,7 +558,8 @@ The minimum number of positions needed for a desired exponent $b$ is $L_{\min}=\
 | 128 | 64 | 448.00 bits |
 | 256 | 64 | 512.00 bits |
 
-: Ideal parameter scaling across candidate circuit profiles.
+
+*Ideal parameter scaling across candidate circuit profiles.*
 
 The proposed 70-fiber, 64-turn design establishes a static credential-and-bijection space of $6.922553\times10^{400}$ configurations, an ideal principal joint secret space of $1.211724\times10^{648}$, and an expanded ideal parameter space of $3.052186\times10^{240{,}548}$ configurations, representing approximately 800,000 bits of configuration capacity. Its central blind-response exponent is 392.2741 bits, rising to 821.3239 bits for the ideal combined calibration-and-response guessing experiment. The configuration counts and the verification probabilities express complementary mathematical properties of the architecture.
 
