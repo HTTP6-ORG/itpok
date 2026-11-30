@@ -10,9 +10,9 @@ Research Labs, ENI6MA and Rosario Cybernetics
 
 Information-Theoretic Proof of Knowledge (ITPOK) by dynamic fiber projection is a proposed architecture for private, event-bound verification in secure automated enclaves. Its defining security principle is the conditional unpredictability of a required response, even to an adversary with unrestricted classical or quantum computational resources. The circuit ITPOK-UTF8-70F-64L-V1 partitions 50,050 distinct Unicode characters into 70 balanced fibers, combines a 64-symbol credential with a private bijection, and evaluates fresh, single-use challenge responses.
 
-The full idealized configuration space has cardinality approximately `3.05\times10^{240{,}548}`, a 240,549-digit integer representing approximately **800,000 bits of configuration capacity**. Its credential domain alone contains `50{,}050^{64}\approx5.78\times10^{300}` ordered vectors; the private bijection supplies `70!\approx1.20\times10^{100}` permutations. Together these yield `6.92\times10^{400}` static configurations (about 1,332 bits), rising to `1.21\times10^{648}` joint configurations (about 2,153 bits) with independently uniform session masks. Section 3 derives the complete cardinality, including catalog selection, padding and rank ordering.
+The full idealized configuration space has cardinality approximately `3.05×10²⁴⁰,⁵⁴⁸`, a 240,549-digit integer representing approximately **800,000 bits of configuration capacity**. Its credential domain alone contains `50,050⁶⁴≈5.78×10³⁰⁰` ordered vectors; the private bijection supplies `70!≈1.20×10¹⁰⁰` permutations. Together these yield `6.92×10⁴⁰⁰` static configurations (about 1,332 bits), rising to `1.21×10⁶⁴⁸` joint configurations (about 2,153 bits) with independently uniform session masks. Section 3 derives the complete cardinality, including catalog selection, padding and rank ordering.
 
-The central verification theorem establishes a response domain of `70^{64}\approx1.22\times10^{118}` and a single-event blind-forgery probability of `70^{-64}\approx8.20\times10^{-119}`, equivalent to approximately **392 bits of guessing resistance**. Fresh independent secret masks sustain this bound across events; the complete masked calibration-and-response witness provides an ideal 821-bit guessing exponent. The 392-bit response domain is approximately `1.05\times10^{41}` times larger than a 256-bit reference space. Within the defined isolated-enclave experiment, these probabilities are independent of improvements in factoring, discrete logarithms, Shor's algorithm, and AI-assisted computational cryptanalysis. Verification is polynomial-time. The paper derives the configuration counts and security theorems, specifies the enclave security boundary, and characterizes the proof-of-knowledge research architecture.
+The central verification theorem establishes a response domain of `70⁶⁴≈1.22×10¹¹⁸` and a single-event blind-forgery probability of `70⁻⁶⁴≈8.20×10⁻¹¹⁹`, equivalent to approximately **392 bits of guessing resistance**. Fresh independent secret masks sustain this bound across events; the complete masked calibration-and-response witness provides an ideal 821-bit guessing exponent. The 392-bit response domain is approximately `1.05×10⁴¹` times larger than a 256-bit reference space. Within the defined isolated-enclave experiment, these probabilities are independent of improvements in factoring, discrete logarithms, Shor's algorithm, and AI-assisted computational cryptanalysis. Verification is polynomial-time. The paper derives the configuration counts and security theorems, specifies the enclave security boundary, and characterizes the proof-of-knowledge research architecture.
 
 **Keywords:** information-theoretic proof of knowledge; conditional min-entropy; dynamic fiber projection; secure automated enclaves; quantum query complexity; AI-assisted cryptanalysis; ENI6MA.
 
@@ -20,9 +20,9 @@ The central verification theorem establishes a response domain of `70^{64}\appro
 
 Computational cryptography relates public mathematical data to a secret through a computation believed to resist efficient inversion. Information-Theoretic Proof of Knowledge (ITPOK) instead bounds the probability of a correct witness by the available information, irrespective of computational power. The guarantee is independent of computational hardness within its defined experiment.
 
-The magnitude of this architecture is explicit. A catalog of 50,050 characters supports `50{,}050^{64}` ordered credentials, representing about 999 bits of maximum entropy. The `70!` private fiber bijections expand the static space to `6.92\times10^{400}` configurations (about 1,332 bits), and independently uniform session masks expand the principal joint configuration space to `1.21\times10^{648}` (about 2,153 bits). Including catalog selection and ordering produces approximately **800,000 bits of configuration capacity** (799,084.77 bits precisely), or `3.05\times10^{240{,}548}` configurations, a cardinality requiring 240,549 decimal digits. Section 3 establishes these as counts of ideal parameter tuples; Section 4 establishes the operative security probability.
+The magnitude of this architecture is explicit. A catalog of 50,050 characters supports `50,050⁶⁴` ordered credentials, representing about 999 bits of maximum entropy. The `70!` private fiber bijections expand the static space to `6.92×10⁴⁰⁰` configurations (about 1,332 bits), and independently uniform session masks expand the principal joint configuration space to `1.21×10⁶⁴⁸` (about 2,153 bits). Including catalog selection and ordering produces approximately **800,000 bits of configuration capacity** (799,084.77 bits precisely), or `3.05×10²⁴⁰,⁵⁴⁸` configurations, a cardinality requiring 240,549 decimal digits. Section 3 establishes these as counts of ideal parameter tuples; Section 4 establishes the operative security probability.
 
-A complete response traverses 64 positions, each with exactly one valid residue among 70 balanced fibers. Its candidate domain is `70^{64}\approx1.22\times10^{118}`, yielding the blind-forgery probability `8.20\times10^{-119}` per event. The domain is about `3.58\times10^{79}` times larger than a 128-bit reference and `1.05\times10^{41}` times larger than a 256-bit reference. These numerical comparisons quantify the guessing experiment. The stronger theoretical distinction is that any computation applied to the same information leaves a conditionally uniform target uniformly unpredictable.
+A complete response traverses 64 positions, each with exactly one valid residue among 70 balanced fibers. Its candidate domain is `70⁶⁴≈1.22×10¹¹⁸`, yielding the blind-forgery probability `8.20×10⁻¹¹⁹` per event. The domain is about `3.58×10⁷⁹` times larger than a 128-bit reference and `1.05×10⁴¹` times larger than a 256-bit reference. These numerical comparisons quantify the guessing experiment. The stronger theoretical distinction is that any computation applied to the same information leaves a conditionally uniform target uniformly unpredictable.
 
 Recent AI-assisted cryptanalysis and quantum resource estimates underscore this distinction. Sections 6 and 7 examine public-key assumptions, Shor and Grover, and research from Anthropic and Google Quantum AI, including Dan Boneh’s co-authored elliptic-curve estimates. For the ideal secure automated enclave, the verification probability follows from withheld information and the permitted classical query interface.
 
@@ -30,12 +30,12 @@ Following Shannon [1] and Wegman–Carter [2], the architecture integrates balan
 
 # 2. Circuit model and parameters
 
-Let `\mathcal A` denote the ordered catalog of eligible Unicode code points included in a particular circuit. The circuit design selects 50,000 base entries and 50 distinct padding entries from a stated eligible pool of 155,666 code points, pinned to Unicode 17.0.0. Each catalog entry is represented internally by a rank, not by the byte length of its UTF-8 encoding. The rank domain is `\{0,\ldots,50{,}049\}`. The canonical demonstration enrolls one synthetic credential, with family size `F=1`.
+Let `mathcal A` denote the ordered catalog of eligible Unicode code points included in a particular circuit. The circuit design selects 50,000 base entries and 50 distinct padding entries from a stated eligible pool of 155,666 code points, pinned to Unicode 17.0.0. Each catalog entry is represented internally by a rank, not by the byte length of its UTF-8 encoding. The rank domain is `{0,…,50,049}`. The canonical demonstration enrolls one synthetic credential, with family size `F=1`.
 
 | Parameter | Symbol | Value |
 |:---|:---:|---:|
 | Eligible Unicode population | `U` | 155,666 |
-| Base / padding entries | `N_0`, `N_p` | 50,000 / 50 |
+| Base / padding entries | `N₀`, `Np` | 50,000 / 50 |
 | Catalog size | `N` | 50,050 |
 | Number of fibers | `H` | 70 |
 | Entries per fiber | `N/H` | 715 |
@@ -47,9 +47,9 @@ Let `\mathcal A` denote the ordered catalog of eligible Unicode code points incl
 
 *Canonical parameters of ITPOK-UTF8-70F-64L-V1.*
 
-The four disjoint catalog tracks have respective cardinalities `n_i` and offsets `S_i`:
+The four disjoint catalog tracks have respective cardinalities `nᵢ` and offsets `Sᵢ`:
 
-| Track | `n_i` | `S_i` | Entries per fiber |
+| Track | `nᵢ` | `Sᵢ` | Entries per fiber |
 |:---|---:|---:|---:|
 | Latin / common | 1,400 | 0 | 20 |
 | Other multilingual scripts | 8,400 | 1,400 | 120 |
@@ -62,7 +62,7 @@ The four disjoint catalog tracks have respective cardinalities `n_i` and offsets
 
 ## 2.1 Dynamic fiber projection
 
-For track `i`, let `j` be a local rank and `s_{i,t}` the public start offset in turn `t`. The cyclic position and fiber index are defined by
+For track `i`, let `j` be a local rank and `sᵢ,t` the public start offset in turn `t`. The cyclic position and fiber index are defined by
 
 
 
@@ -72,7 +72,7 @@ For track `i`, let `j` be a local rank and `s_{i,t}` the public start offset in 
 
 
 
-Since each `n_i` is divisible by `H`, every fiber receives precisely `n_i/H` entries from that track. Summing the contributions gives
+Since each `nᵢ` is divisible by `H`, every fiber receives precisely `nᵢ/H` entries from that track. Summing the contributions gives
 
 
 
@@ -82,11 +82,11 @@ Since each `n_i` is divisible by `H`, every fiber receives precisely `n_i/H` ent
 
 
 
-Thus, a uniform catalog rank is mapped to each fiber with probability `715/50{,}050=1/70`, for every frame. This balance is a structural property rather than a probabilistic approximation. It holds even when the adversary knows the frame offsets and the entire catalog partition, provided the credential rank remains uniformly unknown.
+Thus, a uniform catalog rank is mapped to each fiber with probability `715/50,050=1/70`, for every frame. This balance is a structural property rather than a probabilistic approximation. It holds even when the adversary knows the frame offsets and the entire catalog partition, provided the credential rank remains uniformly unknown.
 
 ## 2.2 Private relation and response
 
-Let `K=(k_1,\ldots,k_L)` be the enrolled credential and `d\in S_H` a private permutation of the fiber identifiers. For each turn the honest circuit forms
+Let `K=(k₁,…,kL)` be the enrolled credential and `d∈ SH` a private permutation of the fiber identifiers. For each turn the honest circuit forms
 
 
 
@@ -96,7 +96,7 @@ Let `K=(k_1,\ldots,k_L)` be the enrolled credential and `d\in S_H` a private per
 
 
 
-where `m_t` is the corresponding session mask. A calibration vector `a` consists of the 70 residues
+where `mt` is the corresponding session mask. A calibration vector `a` consists of the 70 residues
 
 
 
@@ -106,7 +106,7 @@ where `m_t` is the corresponding session mask. A calibration vector `a` consists
 
 
 
-where `u_i` are independent calibration masks in the ideal model. The verifier recovers the candidate permutation and requires equality with its enrolled `d`. The per-turn check is
+where `uᵢ` are independent calibration masks in the ideal model. The verifier recovers the candidate permutation and requires equality with its enrolled `d`. The per-turn check is
 
 
 
@@ -116,7 +116,7 @@ where `u_i` are independent calibration masks in the ideal model. The verifier r
 
 
 
-For a fixed event and enrolled member, each turn admits exactly one valid residue. There are no partial-credit acceptance rules. At the conclusion of all required turns, the completion register `C`, match register `M` and required-bit mask `R=2^{64}-1` establish the verdict:
+For a fixed event and enrolled member, each turn admits exactly one valid residue. There are no partial-credit acceptance rules. At the conclusion of all required turns, the completion register `C`, match register `M` and required-bit mask `R=2⁶⁴-1` establish the verdict:
 
 
 
@@ -148,7 +148,7 @@ The canonical design samples the 64 credential ranks independently. The catalog 
 
 
 
-If padding ranks are excluded from enrollment, the space becomes `50{,}000^{64}\approx5.421011\times10^{300}`, or 999.0170 bits. Balanced sampling must then be checked for the reduced eligible set; it does not follow automatically from balance of the full catalog. If all 64 credential ranks must be different, the falling factorial gives
+If padding ranks are excluded from enrollment, the space becomes `50,000⁶⁴≈5.421011×10³⁰⁰`, or 999.0170 bits. Balanced sampling must then be checked for the reduced eligible set; it does not follow automatically from balance of the full catalog. If all 64 credential ranks must be different, the falling factorial gives
 
 
 
@@ -162,7 +162,7 @@ or 999.0511 bits. This last policy changes the independence assumption of the au
 
 ## 3.2 Private permutation and combined static configurations
 
-The private mapping is a bijection of a set of 70 fiber identifiers. Its configuration space is exactly the symmetric group `S_{70}`, of cardinality
+The private mapping is a bijection of a set of 70 fiber identifiers. Its configuration space is exactly the symmetric group `S₇₀`, of cardinality
 
 
 
@@ -172,7 +172,7 @@ The private mapping is a bijection of a set of 70 fiber identifiers. Its configu
 
 
 
-The distinction between `70!` and `70^{70}` matters: the latter counts arbitrary functions, including non-bijective ones. Under independent uniform enrollment of `K` and `d`, the joint static space is
+The distinction between `70!` and `70⁷⁰` matters: the latter counts arbitrary functions, including non-bijective ones. Under independent uniform enrollment of `K` and `d`, the joint static space is
 
 
 
@@ -182,7 +182,7 @@ The distinction between `70!` and `70^{70}` matters: the latter counts arbitrary
 
 
 
-with maximum joint entropy `999.1093+332.4533=1{,}331.5625` bits. This is the full static credential-and-mapping enumeration.
+with maximum joint entropy `999.1093+332.4533=1,331.5625` bits. This is the full static credential-and-mapping enumeration.
 
 ## 3.3 Catalog selection and rank ordering
 
@@ -228,7 +228,7 @@ If all entries, including the flagged pads, can be placed in arbitrary rank orde
 
 
 
-The logarithms of these three factors are 131,639.1633, 541.5787, and 664,751.1407 bits respectively. Their product is approximately `2.518879\times10^{239900}` distinguishable catalog configurations, or 796,931.8827 bits of capacity. The count is defined over the stated eligible pools, prescribed selections and arbitrary within-track ordering, including distinct base and flagged padding entries.
+The logarithms of these three factors are 131,639.1633, 541.5787, and 664,751.1407 bits respectively. Their product is approximately `2.518879×10²³⁹⁹⁰⁰` distinguishable catalog configurations, or 796,931.8827 bits of capacity. The count is defined over the stated eligible pools, prescribed selections and arbitrary within-track ordering, including distinct base and flagged padding entries.
 
 Catalog diversity expands the enrollment and representation space. The verification theorem operates on the resulting rank-to-fiber relation; its exponent follows separately from the number of required residues. The 70 distinct emoji display labels provide a presentation layer.
 
@@ -258,7 +258,7 @@ This public challenge space provides extensive variation in the rank-to-fiber re
 
 ## 3.5 Masking configurations and the full ideal secret space
 
-The ideal event has 70 calibration masks and 64 response masks, each independently uniform in `\mathbb Z_{70}`. Consequently,
+The ideal event has 70 calibration masks and 64 response masks, each independently uniform in `ℤ₇₀`. Consequently,
 
 
 
@@ -290,22 +290,22 @@ Including the catalog factors in equations (12)–(14) yields the expanded confi
 
 or 799,084.7692 bits of configuration capacity. This is a count of distinct ideal parameter tuples under the specified assumptions, excluding opening nonces, tape keys, public frames and cosmetic labels. The count characterizes ideal configuration capacity; the entropy realized by minting follows from its actual independent entropy inputs.
 
-| Space | Cardinality | `\log_2` cardinality |
+| Space | Cardinality | `log₂` cardinality |
 |:---|:---|---:|
-| Credential `K` | `5.779114\times10^{300}` | 999.11 |
-| Bijection `d` | `1.197857\times10^{100}` | 332.45 |
-| Static `K,d` | `6.922553\times10^{400}` | 1,331.56 |
-| Ideal masks `E` | `1.750400\times10^{247}` | 821.32 |
-| Static + ideal masks | `1.211724\times10^{648}` | 2,152.89 |
-| Catalog configuration | `2.518879\times10^{239900}` | 796,931.88 |
-| Expanded joint configuration | `3.052186\times10^{240548}` | 799,084.77 |
-| Public frame sequence | `6.147362\times10^{909}` | 3,022.25 |
-| Accepted response search domain | `1.219760\times10^{118}` | **392.27** |
+| Credential `K` | `5.779114×10³⁰⁰` | 999.11 |
+| Bijection `d` | `1.197857×10¹⁰⁰` | 332.45 |
+| Static `K,d` | `6.922553×10⁴⁰⁰` | 1,331.56 |
+| Ideal masks `E` | `1.750400×10²⁴⁷` | 821.32 |
+| Static + ideal masks | `1.211724×10⁶⁴⁸` | 2,152.89 |
+| Catalog configuration | `2.518879×10²³⁹⁹⁰⁰` | 796,931.88 |
+| Expanded joint configuration | `3.052186×10²⁴⁰⁵⁴⁸` | 799,084.77 |
+| Public frame sequence | `6.147362×10⁹⁰⁹` | 3,022.25 |
+| Accepted response search domain | `1.219760×10¹¹⁸` | **392.27** |
 
 
 *Combinatorial inventory. The expanded joint configuration counts the ideal parameter tuples; the final row supplies the conservative blind-response exponent in Section 4.*
 
-A single frame maps 715 ranks into each fiber. Even with knowledge of `d` and the masks, a complete correct 64-residue response corresponds to `715^{64}` possible credential vectors for that frame sequence. This many-to-one projection explains why the adversary need not recover the entire 999-bit credential to satisfy a 392-bit response predicate. Recovering the underlying credential and obtaining unauthorized acceptance are distinct cryptanalytic objectives.
+A single frame maps 715 ranks into each fiber. Even with knowledge of `d` and the masks, a complete correct 64-residue response corresponds to `715⁶⁴` possible credential vectors for that frame sequence. This many-to-one projection explains why the adversary need not recover the entire 999-bit credential to satisfy a 392-bit response predicate. Recovering the underlying credential and obtaining unauthorized acceptance are distinct cryptanalytic objectives.
 
 # 4. Information-theoretic security
 
@@ -325,11 +325,11 @@ For a uniform `W` independent of `V`, the guessing probability is simply the inv
 
 ## 4.1 Theorem 1: single-event blind-response bound
 
-**Assumptions.** The enrolled ranks `k_1,\ldots,k_L` are independently uniform on the complete balanced catalog. Frame generation, permutation selection and mask generation are independent of those ranks. Before the adversary commits its response, the public view discloses no rank-dependent information, and the interface does not provide a proving oracle, per-turn correctness feedback, or another means of obtaining the valid witness. An adversary is allowed arbitrary computation but interacts through classical messages. For the conservative bound, successful calibration is granted to the adversary.
+**Assumptions.** The enrolled ranks `k₁,…,kL` are independently uniform on the complete balanced catalog. Frame generation, permutation selection and mask generation are independent of those ranks. Before the adversary commits its response, the public view discloses no rank-dependent information, and the interface does not provide a proving oracle, per-turn correctness feedback, or another means of obtaining the valid witness. An adversary is allowed arbitrary computation but interacts through classical messages. For the conservative bound, successful calibration is granted to the adversary.
 
-**Claim.** The probability of a correct complete response is `H^{-L}`, and the probability of an accepted event is at most `H^{-L}`.
+**Claim.** The probability of a correct complete response is `H⁻L`, and the probability of an accepted event is at most `H⁻L`.
 
-**Proof.** Condition on the public frame sequence, the permutation `d`, the mask sequence `m`, and any independent auxiliary information. From equation (2), for every `q\in\mathbb Z_H`,
+**Proof.** Condition on the public frame sequence, the permutation `d`, the mask sequence `m`, and any independent auxiliary information. From equation (2), for every `q∈ℤH`,
 
 
 
@@ -339,7 +339,7 @@ For a uniform `W` independent of `V`, the guessing probability is simply the inv
 
 
 
-A bijective mapping and addition by a fixed element of a finite cyclic group preserve uniformity. Therefore, each `W_t=d(c_t(k_t))+m_t\pmod H` is uniform. The independent credential positions give
+A bijective mapping and addition by a fixed element of a finite cyclic group preserve uniformity. Therefore, each `Wt=d(ct(kt))+mtmod H` is uniform. The independent credential positions give
 
 
 
@@ -349,7 +349,7 @@ A bijective mapping and addition by a fixed element of a finite cyclic group pre
 
 
 
-This statement holds for every fixed choice of the independently generated frame, permutation and mask variables. Averaging over those choices preserves the uniform distribution conditional on the permitted public view. An arbitrary response strategy, including randomized strategies, consequently has the same probability of guessing `W`. Admission, calibration and other restrictions can only reduce its probability of acceptance. `\square`
+This statement holds for every fixed choice of the independently generated frame, permutation and mask variables. Averaging over those choices preserves the uniform distribution conditional on the permitted public view. An arbitrary response strategy, including randomized strategies, consequently has the same probability of guessing `W`. Admission, calibration and other restrictions can only reduce its probability of acceptance. `square`
 
 For `H=70` and `L=64`:
 
@@ -365,7 +365,7 @@ The theorem is unconditional within its defined single-event experiment: even a 
 
 ## 4.2 Theorem 2: ideal masked-transcript secrecy
 
-Consider the ideal mask model in which the entire vector `E=(u,m)` is uniform on `\mathbb Z_H^{H+L}`, independent of the private unmasked vector `Y=(d(0),\ldots,d(H-1),y_1,\ldots,y_L)` and of the public frame data. The combined witness is `Z=Y+E` with componentwise modular addition. For every possible `y,z` and fixed public frame sequence `\Phi=f`,
+Consider the ideal mask model in which the entire vector `E=(u,m)` is uniform on `ℤHH⁺L`, independent of the private unmasked vector `Y=(d(0),…,d(H-1),y₁,…,yL)` and of the public frame data. The combined witness is `Z=Y+E` with componentwise modular addition. For every possible `y,z` and fixed public frame sequence `Phi=f`,
 
 
 
@@ -387,7 +387,7 @@ The distribution of the masked values is independent of the unmasked values. In 
 
 If masks are also independently generated for every new event and remain secret relative to the attacker, the same reasoning gives uniformity of the future masked response even in the presence of captured prior honest transcripts. The enclave design extends this protection by defining a public view that consists of independent challenge metadata, masked responses and a terminal verdict.
 
-When an uninformed adversary must guess both the calibration vector and the credential response vector before seeing either, the ideal joint witness has cardinality `H^{H+L}` and its guessing probability is
+When an uninformed adversary must guess both the calibration vector and the credential response vector before seeing either, the ideal joint witness has cardinality `HH⁺L` and its guessing probability is
 
 
 
@@ -397,11 +397,11 @@ When an uninformed adversary must guess both the calibration vector and the cred
 
 
 
-The joint-witness experiment requires the entire calibration-and-response vector to be submitted before a terminal verdict, with independent secret masks for both components. The conservative 392-bit response theorem grants calibration to the adversary, yielding a separately established baseline. The ideal mask construction consumes `134\log_2 70=821.3239` bits of fresh independent entropy per event. A secure automated enclave realizes this model through a trusted source of randomness and controlled access to the mask state, shared only within the authorized proving and verifying boundary.
+The joint-witness experiment requires the entire calibration-and-response vector to be submitted before a terminal verdict, with independent secret masks for both components. The conservative 392-bit response theorem grants calibration to the adversary, yielding a separately established baseline. The ideal mask construction consumes `134log₂ 70=821.3239` bits of fresh independent entropy per event. A secure automated enclave realizes this model through a trusted source of randomness and controlled access to the mask state, shared only within the authorized proving and verifying boundary.
 
 ## 4.3 Multiple events and adaptive attacks
 
-Suppose the adversary may complete at most `Q` events. If the conditional success probability for each event, given the preceding adversarial view and prior failures, is at most `\varepsilon=H^{-L}`, then the union bound implies
+Suppose the adversary may complete at most `Q` events. If the conditional success probability for each event, given the preceding adversarial view and prior failures, is at most `varepsilon=H⁻L`, then the union bound implies
 
 
 
@@ -411,7 +411,7 @@ Suppose the adversary may complete at most `Q` events. If the conditional succes
 
 
 
-For independent freshly masked targets and unrestricted blind guessing within the stated experiment, the exact probability after `Q` trials is `1-(1-\varepsilon)^Q`. It is at most `Q\varepsilon`. With a fixed uniformly enrolled credential, the same union bound holds for a sequence of adaptive blind attempts if all non-verdict observations are independent of the credential along the all-failure path: fixing the adversary's coins and the independent server randomness determines that path's guesses, and each candidate event has an acceptance set of prior probability at most `H^{-L}`. The first success must belong to their union. The enclave interface maintains that independence through its controlled disclosure policy.
+For independent freshly masked targets and unrestricted blind guessing within the stated experiment, the exact probability after `Q` trials is `1-(1-varepsilon)Q`. It is at most `Qvarepsilon`. With a fixed uniformly enrolled credential, the same union bound holds for a sequence of adaptive blind attempts if all non-verdict observations are independent of the credential along the all-failure path: fixing the adversary's coins and the independent server randomness determines that path's guesses, and each candidate event has an acceptance set of prior probability at most `H⁻L`. The first success must belong to their union. The enclave interface maintains that independence through its controlled disclosure policy.
 
 A convenient expression for the remaining upper-bound exponent is
 
@@ -423,13 +423,13 @@ A convenient expression for the remaining upper-bound exponent is
 
 
 
-| Maximum attempts `Q` | Upper bound `Q\cdot70^{-64}` | Remaining exponent |
+| Maximum attempts `Q` | Upper bound `Q·70⁻⁶⁴` | Remaining exponent |
 |---:|---:|---:|
-| 1 | `8.20\times10^{-119}` | 392.27 |
-| 3 | `2.46\times10^{-118}` | 390.69 |
-| `10^6` | `8.20\times10^{-113}` | 372.34 |
-| `10^9` | `8.20\times10^{-110}` | 362.38 |
-| `10^{12}` | `8.20\times10^{-107}` | 352.41 |
+| 1 | `8.20×10⁻¹¹⁹` | 392.27 |
+| 3 | `2.46×10⁻¹¹⁸` | 390.69 |
+| `10⁶` | `8.20×10⁻¹¹³` | 372.34 |
+| `10⁹` | `8.20×10⁻¹¹⁰` | 362.38 |
+| `10¹²` | `8.20×10⁻¹⁰⁷` | 352.41 |
 
 
 *Aggregate blind-forgery bounds in the applicable model, not estimates of physical attack duration.*
@@ -450,15 +450,15 @@ Complexity classes describe families of problems as input sizes grow; a fixed 70
 
 
 
-The space bound here covers the credential, permutation, masks and bit registers, not storage of the Unicode catalog or the replay database. Catalog processing or storage can add `O(N)` entries, and a scalable implementation must account for arithmetic bit widths, transcript parsing, state persistence and random sampling. Rejection sampling has bounded expected cost rather than a fixed worst-case number of draws. A secret-independent scan of all mapping entries can increase verification to `O(HL+H^2)` elementary operations. All of these ordinary verification operations are polynomial in the explicit representation size, and the deterministic, fully specified acceptance predicate is decidable in P.
+The space bound here covers the credential, permutation, masks and bit registers, not storage of the Unicode catalog or the replay database. Catalog processing or storage can add `O(N)` entries, and a scalable implementation must account for arithmetic bit widths, transcript parsing, state persistence and random sampling. Rejection sampling has bounded expected cost rather than a fixed worst-case number of draws. A secret-independent scan of all mapping entries can increase verification to `O(HL+H²)` elementary operations. All of these ordinary verification operations are polynomial in the explicit representation size, and the deterministic, fully specified acceptance predicate is decidable in P.
 
 ## 5.2 Exponential classical black-box query complexity
 
-A fixed hidden response chosen uniformly from a space of `M=H^L` candidates, with a classical equality-only oracle, requires `\Theta(M)` queries for constant success probability. A strategy using distinct guesses succeeds with probability `q/M` after `q\le M` queries. In a fixed target experiment, an exhaustive search without replacement requires `(M+1)/2` queries on average. The current parameters therefore imply an ideal black-box search size of `2^{392.2741}`, approximately `1.22\times10^{118}` candidates.
+A fixed hidden response chosen uniformly from a space of `M=HL` candidates, with a classical equality-only oracle, requires `Theta(M)` queries for constant success probability. A strategy using distinct guesses succeeds with probability `q/M` after `q≤ M` queries. In a fixed target experiment, an exhaustive search without replacement requires `(M+1)/2` queries on average. The current parameters therefore imply an ideal black-box search size of `2³⁹².²⁷⁴¹`, approximately `1.22×10¹¹⁸` candidates.
 
 The production design is intended to use new targets and to retire events after a single verdict, not to offer an unrestricted fixed-target equality oracle. Under fresh independent masking, prior failures do not produce progress toward the next hidden target. The relevant operational metric is thus equation (27), rather than an expected duration for a brute-force program.
 
-The all-or-nothing verdict is essential to preserving the exponent. The enclave retains the match register privately, admits each frame once and returns a single terminal result. The controlled interface keeps the complete response as the unit of guessing, yielding the exponential domain `H^L`.
+The all-or-nothing verdict is essential to preserving the exponent. The enclave retains the match register privately, admits each frame once and returns a single terminal result. The controlled interface keeps the complete response as the unit of guessing, yielding the exponential domain `HL`.
 
 ## 5.3 Complexity classification and independence from P versus NP
 
@@ -472,7 +472,7 @@ Dan Boneh's 1998 study of the decisional Diffie–Hellman (DDH) problem [6] dist
 
 ## 6.1 RSA and factoring-based cryptography
 
-The original RSA construction [4] uses an integer modulus `n=pq` from private primes. The public exponent `e` and private exponent `d_{\mathrm{RSA}}` are related by `ed_{\mathrm{RSA}}\equiv1\pmod{\lambda(n)}`. Factoring the modulus gives the information needed to recover the private-key operation. The best known general-purpose classical factoring methods have subexponential asymptotic complexity; the general number field sieve is commonly expressed as
+The original RSA construction [4] uses an integer modulus `n=pq` from private primes. The public exponent `e` and private exponent `dRSA` are related by `edRSAequiv1mod{lambda(n)}`. Factoring the modulus gives the information needed to recover the private-key operation. The best known general-purpose classical factoring methods have subexponential asymptotic complexity; the general number field sieve is commonly expressed as
 
 
 
@@ -490,11 +490,11 @@ ITPOK exposes no analogous public composite modulus. Its acceptance equation inv
 
 For an elliptic-curve public key `Q=xG`, the private scalar `x` can be recovered by solving the discrete logarithm problem in the group generated by `G`. For well-chosen groups, a generic attack using Pollard's rho method has expected work on the order of the square root of the group order. A 256-bit group therefore offers about 128 bits of classical generic security; a 384-bit group offers about 192 bits [7].
 
-ITPOK's arithmetic is performed in `\mathbb Z_{70}`, a small cyclic group whose arithmetic is trivial to invert. Its claimed security does not derive from the difficulty of arithmetic in that group. Rather, a correct sequence is unpredictable when the necessary credential information or masks remain undisclosed. The difference is one of security model, not an assertion that the individual modular operations are harder than elliptic-curve operations.
+ITPOK's arithmetic is performed in `ℤ₇₀`, a small cyclic group whose arithmetic is trivial to invert. Its claimed security does not derive from the difficulty of arithmetic in that group. Rather, a correct sequence is unpredictable when the necessary credential information or masks remain undisclosed. The difference is one of security model, not an assertion that the individual modular operations are harder than elliptic-curve operations.
 
 ## 6.3 Quantifying the difference in exponents
 
-To compare numerical scale, let `b` be a conventional reference security exponent. The ratio between the ideal ITPOK blind-response domain and `2^b` is
+To compare numerical scale, let `b` be a conventional reference security exponent. The ratio between the ideal ITPOK blind-response domain and `2b` is
 
 
 
@@ -506,25 +506,25 @@ To compare numerical scale, let `b` be a conventional reference security exponen
 
 | Conventional reference | Classical bits `b` | Difference in bits | Numerical ratio `R(b)` |
 |:---|---:|---:|---:|
-| RSA-2048 | 112 | 280.27 | `2.349\times10^{84}` |
-| RSA-3072 / ECC P-256 / AES-128 | 128 | 264.27 | `3.585\times10^{79}` |
-| RSA-7680 / ECC P-384 / AES-192 | 192 | 200.27 | `1.943\times10^{60}` |
-| RSA-15360 / ECC P-521 / AES-256 | 256 | 136.27 | `1.053\times10^{41}` |
-| 384-bit ideal guessing reference | 384 | 8.27 | `3.096\times10^2` |
-| 512-bit ideal guessing reference | 512 | -119.73 | `9.097\times10^{-37}` |
+| RSA-2048 | 112 | 280.27 | `2.349×10⁸⁴` |
+| RSA-3072 / ECC P-256 / AES-128 | 128 | 264.27 | `3.585×10⁷⁹` |
+| RSA-7680 / ECC P-384 / AES-192 | 192 | 200.27 | `1.943×10⁶⁰` |
+| RSA-15360 / ECC P-521 / AES-256 | 256 | 136.27 | `1.053×10⁴¹` |
+| 384-bit ideal guessing reference | 384 | 8.27 | `3.096×10²` |
+| 512-bit ideal guessing reference | 512 | -119.73 | `9.097×10⁻³⁷` |
 
 
 *Numerical exponent comparisons. Conventional algorithm estimates are from NIST SP 800-57 [7]; ideal guessing references are mathematical benchmarks, not algorithm recommendations.*
 
 ![Numerical comparison of conventional computational-security estimates and ideal ITPOK guessing exponents. The metrics are not interchangeable.](itpok-exponents.png)
 
-Relative to a 128-bit reference, the ITPOK response space is approximately `3.58\times10^{79}` times larger; relative to a 256-bit reference, it is approximately `1.05\times10^{41}` times larger. These ratios quantify the difference in numerical spaces. The private verifier measures online event guesses, while conventional public-key security estimates measure computational work.
+Relative to a 128-bit reference, the ITPOK response space is approximately `3.58×10⁷⁹` times larger; relative to a 256-bit reference, it is approximately `1.05×10⁴¹` times larger. These ratios quantify the difference in numerical spaces. The private verifier measures online event guesses, while conventional public-key security estimates measure computational work.
 
-A like-for-like probability comparison is possible against an ideal blind authentication tag of `b` bits. If the tag is uniform conditional on the adversary's view, its per-attempt guessing probability is `2^{-b}`. The ideal ITPOK per-event guessing probability is then smaller by exactly `R(b)` for `b<392.2741`. The parameterized ITPOK construction supplies an explicit guessing exponent and a core bound independent of number-theoretic hardness.
+A like-for-like probability comparison is possible against an ideal blind authentication tag of `b` bits. If the tag is uniform conditional on the adversary's view, its per-attempt guessing probability is `2⁻b`. The ideal ITPOK per-event guessing probability is then smaller by exactly `R(b)` for `b<392.2741`. The parameterized ITPOK construction supplies an explicit guessing exponent and a core bound independent of number-theoretic hardness.
 
 ## 6.4 Symmetric, bearer and password authentication
 
-A keyed MAC, including HMAC, can prevent modification and impersonation by parties that do not possess the necessary key. In an ideal uniform-tag model a full 256-bit tag has per-attempt guess probability `2^{-256}`, but actual security also depends on the key entropy, MAC security, tag truncation, protocol context and number of queries. Information-theoretic universal-hash authentication, as in Wegman–Carter [2], already provides bounds against computationally unbounded adversaries under appropriate keying assumptions. ITPOK contributes a dynamically projected credential relation integrated with event admission and consumption to the broader tradition of information-theoretic cryptography.
+A keyed MAC, including HMAC, can prevent modification and impersonation by parties that do not possess the necessary key. In an ideal uniform-tag model a full 256-bit tag has per-attempt guess probability `2⁻²⁵⁶`, but actual security also depends on the key entropy, MAC security, tag truncation, protocol context and number of queries. Information-theoretic universal-hash authentication, as in Wegman–Carter [2], already provides bounds against computationally unbounded adversaries under appropriate keying assumptions. ITPOK contributes a dynamically projected credential relation integrated with event admission and consumption to the broader tradition of information-theoretic cryptography.
 
 Ordinary bearer tokens and API keys are accepted because the presenter possesses the artifact. Theft of a valid token can therefore enable unauthorized access without breaking its signing algorithm. An event-bound ITPOK witness that has already been consumed cannot authorize another effect if consumption and the authorized operation are enforced atomically and persistently. Fresh challenge–response designs and sender-constrained OAuth tokens also address replay. DPoP [10, §§1, 4] binds a token to a public/private key pair, reducing the utility of a stolen token in the absence of the proving key. ITPOK replaces that particular possession-based signature predicate with private fiber verification; both still require correct endpoint binding and runtime policy.
 
@@ -544,7 +544,7 @@ The security of a computational primitive is evaluated against the strongest kno
 
 On 28 July 2026, Anthropic reported that its Claude Mythos Preview system helped discover an improved cryptanalytic attack against HAWK, a candidate post-quantum signature scheme, and an attack on a reduced-round variant of AES [20]. The company reported a 200–800-fold improvement over previous attacks on the reduced-round AES target. The research concerns HAWK and a deliberately reduced variant of AES; it demonstrates the ability of AI systems to discover new algorithmic techniques against specific computational structures.
 
-On 25 November 2026, Google Research published Cogentic-generated research papers, including a claimed unconditional expected-time bound of `L_n[1/3,105]` for integer factorization and a study of discrete logarithms in finite fields of fixed characteristic [21]. The factoring result, as presented, is a subexponential asymptotic claim with a large constant, accompanied by an announced future release of a formalization. The result illustrates the movement of the mathematical frontier through automated research. Its stated scope is an algorithmic complexity bound, rather than a demonstrated practical factorization of a deployed RSA-2048 modulus.
+On 25 November 2026, Google Research published Cogentic-generated research papers, including a claimed unconditional expected-time bound of `Ln[1/3,105]` for integer factorization and a study of discrete logarithms in finite fields of fixed characteristic [21]. The factoring result, as presented, is a subexponential asymptotic claim with a large constant, accompanied by an announced future release of a formalization. The result illustrates the movement of the mathematical frontier through automated research. Its stated scope is an algorithmic complexity bound, rather than a demonstrated practical factorization of a deployed RSA-2048 modulus.
 
 In November 2026, public discussion also included speculation concerning a possible polynomial-time factoring breakthrough at frontier AI laboratories. Scott Aaronson discussed the rumors on 24 November and subsequently clarified that his confidence concerned developments falling short of factoring in P [22]. The independent Cryptography Incident Review Group, whose membership includes Dan Boneh, publicly established a mechanism for advising on disclosure and cryptographic resilience [23]. As of 30 November its public site listed a forthcoming statement. The published record therefore distinguishes confirmed cryptanalytic research from prospective announcements.
 
@@ -554,7 +554,7 @@ The architectural significance of these developments lies in the dependence of c
 
 Shor's algorithm gives polynomial-time quantum algorithms for integer factorization and discrete logarithms [14]. It changes the computational problem underlying RSA and conventional finite-field and elliptic-curve public-key cryptography. The development of fault-tolerant quantum hardware is consequently of direct significance to those mechanisms.
 
-Craig Gidney's May 2025 analysis for Google Quantum AI estimates that an RSA-2048 modulus could be factored in under a week using fewer than one million noisy physical qubits, assuming a surface-code architecture with a physical error rate of `10^{-3}` and the specified timing and connectivity parameters [24]. The estimate revises an earlier 20-million-qubit resource model. It is a prospective engineering estimate of the resources needed for a cryptographically relevant quantum computation.
+Craig Gidney's May 2025 analysis for Google Quantum AI estimates that an RSA-2048 modulus could be factored in under a week using fewer than one million noisy physical qubits, assuming a surface-code architecture with a physical error rate of `10⁻³` and the specified timing and connectivity parameters [24]. The estimate revises an earlier 20-million-qubit resource model. It is a prospective engineering estimate of the resources needed for a cryptographically relevant quantum computation.
 
 In a paper published in *PRX Quantum* on 21 August 2026, Ryan Babbush, Adam Zalcman, Craig Gidney and colleagues, including Dan Boneh, quantified Shor-based resource requirements for the 256-bit elliptic-curve discrete logarithm problem over secp256k1 [25]. They estimated circuits using at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million Toffoli gates. Under their specified superconducting hardware model, these computations could execute within minutes using fewer than half a million physical qubits. The work supplies a concrete resource estimate for an attack on a specific mathematical assumption.
 
@@ -584,7 +584,7 @@ The secure automated enclave considered here admits classical messages, consumes
 
 This result is equally applicable to an AI-assisted adversary, a classical supercomputer or a quantum computer connected through the same interface. The underlying argument is the independence of the target from the available pre-verdict information. All transformations and computations on that view preserve the optimal guessing bound; unlimited computation on independent information cannot establish a correlation with the hidden target.
 
-For a hypothetical `10^{30}` permitted attempts, equation (33) gives an aggregate success probability of at most `8.20\times10^{-89}`, retaining approximately 292.62 bits of guessing resistance. This example measures the robustness of the probability bound at an extreme query count, independently of a particular hardware generation or processing-speed forecast.
+For a hypothetical `10³⁰` permitted attempts, equation (33) gives an aggregate success probability of at most `8.20×10⁻⁸⁹`, retaining approximately 292.62 bits of guessing resistance. This example measures the robustness of the probability bound at an extreme query count, independently of a particular hardware generation or processing-speed forecast.
 
 ## 7.4 Secure automated enclave security boundary
 
@@ -594,7 +594,7 @@ The ideal enclave is defined by a private credential and permutation, independen
 |:---|:---|:---|
 | Improved factoring, including a hypothetical polynomial-time method | RSA composite modulus | Private projected response with a bound independent of factoring |
 | Shor's algorithm | Integer factorization and discrete logarithms | Finite residue verification independent of those hardness assumptions |
-| Grover's algorithm | Coherent search oracle | Classical, single-use event interface with bound `Q\,70^{-64}` |
+| Grover's algorithm | Coherent search oracle | Classical, single-use event interface with bound `Q 70⁻⁶⁴` |
 | AI-assisted mathematical discovery | Algorithmic structure and implementation behavior | Uniform conditional target and private, aggregate verification |
 
 
@@ -624,7 +624,7 @@ For a deterministic generator expanding seed `S` into `E=G(S)`, the entropy rela
 
 
 
-where `H(\cdot)` denotes Shannon entropy. ChaCha20 supplies computational pseudorandomness with its specified 256-bit key [18]. The ideal enclave supplies the independently sampled `134` residues required by Theorem 2 from a trusted entropy source, with unbiased sampling and protected state. This realizes the 821.32-bit ideal mask space directly.
+where `H(·)` denotes Shannon entropy. ChaCha20 supplies computational pseudorandomness with its specified 256-bit key [18]. The ideal enclave supplies the independently sampled `134` residues required by Theorem 2 from a trusted entropy source, with unbiased sampling and protected state. This realizes the 821.32-bit ideal mask space directly.
 
 The secure deployment specification enforces authenticated, operation-bound admission, authorized access to the proving path, protected verifier memory, fresh secret masks, uniform terminal verdicts and durable, atomic consumption before an authorized effect. Binding the request and the origin or channel to the event protects the relationship between proof and intended operation; these controls also address the distinction between replay resistance and phishing resistance recognized in NIST SP 800-63B-4 [19]. An implementation that realizes this boundary is the subject of the enclave theorems in this paper. The public holder-runnable WASM artifact serves as a reproducible mechanism demonstration and contains its synthetic proving capability by design.
 
@@ -642,7 +642,7 @@ For a balanced catalog and independent required response positions, the conserva
 
 
 
-The minimum number of positions needed for a desired exponent `b` is `L_{\min}=\lceil b/\log_2H\rceil`. The catalog size contributes to credential configuration entropy, `L\log_2N`, but at fixed `H,L` does not increase the number of response residues. Thus a larger alphabet and a longer credential have different effects on effective response-guessing strength.
+The minimum number of positions needed for a desired exponent `b` is `Lmᵢn=lceil b/log₂Hrceil`. The catalog size contributes to credential configuration entropy, `Llog₂N`, but at fixed `H,L` does not increase the number of response residues. Thus a larger alphabet and a longer credential have different effects on effective response-guessing strength.
 
 | Fibers `H` | Positions `L` | Ideal blind-response exponent |
 |---:|---:|---:|
@@ -658,11 +658,11 @@ The minimum number of positions needed for a desired exponent `b` is `L_{\min}=\
 
 *Ideal parameter scaling across candidate circuit profiles.*
 
-The proposed 70-fiber, 64-turn design establishes a static credential-and-bijection space of `6.922553\times10^{400}` configurations, an ideal principal joint secret space of `1.211724\times10^{648}`, and an expanded ideal parameter space of `3.052186\times10^{240{,}548}` configurations, representing approximately 800,000 bits of configuration capacity. Its central blind-response exponent is 392.2741 bits, rising to 821.3239 bits for the ideal combined calibration-and-response guessing experiment. The configuration counts and the verification probabilities express complementary mathematical properties of the architecture.
+The proposed 70-fiber, 64-turn design establishes a static credential-and-bijection space of `6.922553×10⁴⁰⁰` configurations, an ideal principal joint secret space of `1.211724×10⁶⁴⁸`, and an expanded ideal parameter space of `3.052186×10²⁴⁰,⁵⁴⁸` configurations, representing approximately 800,000 bits of configuration capacity. Its central blind-response exponent is 392.2741 bits, rising to 821.3239 bits for the ideal combined calibration-and-response guessing experiment. The configuration counts and the verification probabilities express complementary mathematical properties of the architecture.
 
 The principal theoretical advance sought by ITPOK is a private witness-verification architecture whose security is derived from the uncertainty of information within a specified secure automated enclave. Theorems 1 and 2 establish the guessing and masking properties under the defined enrollment, entropy and disclosure conditions. The classical query interface preserves those properties against computationally unbounded adversaries, including AI-assisted and quantum-powered claimants. Shor's factoring and discrete-logarithm algorithms address mathematical structures absent from the core predicate; the permitted classical interface preserves the guessing bound against Grover-style search. Legitimate verification remains polynomial-time.
 
-The design thus offers a clear mathematical foundation for secure automated enclaves: a response domain approximately `10^{41}` times larger than a 256-bit reference, independently refreshed secret masking, and event-bound evaluation. Its defining advantage is the invariance of the ideal guessing guarantee under advances in computational power. The formal proof-of-knowledge research program builds upon this foundation through a specified witness-extraction experiment and implementation of the enclave security boundary.
+The design thus offers a clear mathematical foundation for secure automated enclaves: a response domain approximately `10⁴¹` times larger than a 256-bit reference, independently refreshed secret masking, and event-bound evaluation. Its defining advantage is the invariance of the ideal guessing guarantee under advances in computational power. The formal proof-of-knowledge research program builds upon this foundation through a specified witness-extraction experiment and implementation of the enclave security boundary.
 
 # References
 
@@ -707,7 +707,7 @@ The design thus offers a clear mathematical foundation for secure automated encl
 
 [20] Anthropic, Frontier Red Team (2026, July 28). Discovering cryptographic weaknesses with Claude. [anthropic.com/research/discovering-cryptographic-weaknesses](https://www.anthropic.com/research/discovering-cryptographic-weaknesses).
 
-[21] Google Research / Cogentic (2026, November 25). Unconditional Integer Factorization in Time `L_N[1/3,O(1)]`; Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time. *Cogentic Research Papers*, research repository. [Repository and papers](https://github.com/google-research/google-research/tree/master/cogentic_research_papers).
+[21] Google Research / Cogentic (2026, November 25). Unconditional Integer Factorization in Time `LN[1/3,O(1)]`; Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time. *Cogentic Research Papers*, research repository. [Repository and papers](https://github.com/google-research/google-research/tree/master/cogentic_research_papers).
 
 [22] Aaronson, S. (2026, November 24, with subsequent clarification). I've been drinking wine in my kitchen, comment 23. *Shtetl-Optimized*. [Original discussion](https://scottaaronson.blog/?p=10362).
 
