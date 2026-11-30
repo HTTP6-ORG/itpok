@@ -81,6 +81,9 @@ The bound $`\Pr[\text{acceptance}]\le Q\cdot 70^{-64}`$ holds for a remote endpo
 | `evidence/` | The logs recorded at build time: `info` (text and JSON), the `pass`, `replay`, `wrong` and `run` scenarios, TAP test results and timings, `PROOF.md`, and the circuit's sha256 |
 | `whitepaper/ITPOK-WHITEPAPER.md` | White paper Markdown. Display math uses GitHub math fences; inline math uses `$`. Figures: `itpok-architecture.png`, `itpok-exponents.png` |
 | `whitepaper/ITPOK-WHITEPAPER.pdf` | Same white paper as PDF (18 pages) |
+| `bin/` | Standalone executables of the same maximal reference circuit for macOS (arm64, x64), Linux (x64, arm64) and Windows (x64), compressed, with `bin/SHA256SUMS.txt`. See [USAGE.md](USAGE.md) |
+| `USAGE.md` | How to verify and run the executables on each OS, and the Node.js fallback |
+| `CHANGELOG.md` | Changes by version |
 | `SHA256SUMS` | sha256 of every other file in the repository |
 
 Identities:
@@ -89,7 +92,23 @@ Identities:
 - Embedded WASM sha256: `fc3a54940de6f2a00a9a79cdc96da7de2144ad3046f13f6eb54be2cc47bde5f8`, 229,813 bytes.
 - Circuit_ID: `768c30c23bda486b`.
 
-## Quick start
+## Usage
+
+This repository is the **maximal reference demonstration** of ITPOK: the full 50,050-entry catalog, $H = 70$ fibers and $L = T = 64$ turns per event, with the whole catalog and enrolment embedded in each build. The large size of the executables is intended. Lighter profiles (smaller catalogs or fewer turns) are possible as separate builds.
+
+Standalone executables are in [`bin/`](bin/), so the circuit runs without Node.js. Pick the archive for your system, check it against `bin/SHA256SUMS.txt`, extract it and run it:
+
+```
+cd bin
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing     # Linux: sha256sum -c SHA256SUMS.txt --ignore-missing
+tar -xJf itpok-circuit-macos-arm64.tar.xz            # or -macos-x64, -linux-x64, -linux-arm64; Windows: itpok-circuit-windows-x64.zip
+./itpok-circuit-macos-arm64 info
+./itpok-circuit-macos-arm64 run --seed 21 --clock 1700000000
+```
+
+The executables are not signed. macOS Gatekeeper and Windows SmartScreen warn on first run. Per-OS instructions, the full command list, checksum steps and the Node.js fallback are in **[USAGE.md](USAGE.md)**. Changes by version are in [CHANGELOG.md](CHANGELOG.md).
+
+## Quick start (Node.js)
 
 You need Node.js 18 or later. The logs were recorded with Node v24.22.1. The circuit uses no network and no npm packages.
 
