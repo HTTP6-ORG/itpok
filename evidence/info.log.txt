@@ -1,0 +1,29 @@
+ENI6MA circuit info (public)
+  profile            ITPOK-UTF8-70F-64L-V1  (spec ITPOK-UTF8-70F-100L-V1, L set to 64)
+  versions           Profile_Ver 1  Map_Ver 1  grade ID5 (demo, synthetic enrolment, holder-runnable)
+  circuit sha256     fc3a54940de6f2a00a9a79cdc96da7de2144ad3046f13f6eb54be2cc47bde5f8
+  target             wasm32-wasip1
+  fibers H           70 (Z_70)
+  length L / turns T 64 / 64      family F 1
+  rings (tracks)     4   n = 1400 / 8400 / 39900 / 350   S = 0 / 1400 / 9800 / 49700
+  catalog N          50050 (50000 base + 50 pad), 715 per fiber
+  pool               155666 eligible distinct code points, Unicode 17.0.0
+  calibration        all 70 residues (bitmap + d_rec == d)
+  commitment hash    SHA-512;  DRBG SHAKE256 (separate 512-bit keys for public values and masks)
+  key space (power of two | power of ten); online rows are success probabilities, offline rows are search-space sizes
+    online guess, per Event            2^-392.27      | 10^-118.09   (70^-64 success probability; one try per Event)
+    online, blind incl. calibration    2^-821.32      | 10^-247.24   (70^-134)
+    offline: permutation d              2^332.45      | 10^100.08   (70!)
+    offline: credential k               2^999.11      | 10^300.76   (50050^64)
+    offline: rings (catalog selection)  2^131639.16   | 10^39627.34   (not counted)
+    offline: track order                2^664751.14   | 10^200110.03   (not counted)
+    offline: pads selection             2^541.58      | 10^163.03   (not counted)
+    offline: bijection labels           2^674.97      | 10^203.19   (cosmetic; not counted)
+    offline: hidden tape                2^1024.00     | 10^308.25   (512 public-value key + 512 mask key)
+    offline: opening nonce              2^256.00      | 10^77.06
+    offline: commitment hash            2^512.00      | 10^154.13   (SHA-512 preimage)
+    offline: secret content total       2^2611.56     | 10^786.16   (d + k + tape + opening)
+    offline: effective floor            2^256.00      | 10^77.06   (Grover 256 bits)
+  threat model       remote_endpoint_only; binary extraction, side channels and insiders out of scope
+  non-claim          mechanism demonstration; does not prove that a human knows a secret; the holder can run it unattended
+  bookends           deferred

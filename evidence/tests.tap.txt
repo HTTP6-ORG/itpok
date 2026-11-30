@@ -1,0 +1,18 @@
+TAP version 13
+1..14
+ok - info exits 0 and is ASCII only
+ok - info prints required public fields
+ok - info --json has exactly the whitelisted keys and correct key-space numbers
+ok - info contains no secret-shaped material (static scan)
+ok - run: PASS, REPLAY/spent_record, generic denial, rate limit, slice
+ok - deterministic: same seed and clock give identical output
+ok - digest pin: a modified payload is refused before instantiation (exit 3)
+ok - import allowlist: a module importing wasi random_get is refused (exit 3)
+ok - import allowlist: a module importing wasix sock_open is refused (exit 3)
+ok - export check: a module without the circuit exports is refused (exit 3)
+ok - CI source-boundary byte markers are absent from the one-file circuit
+ok - constant-time verdict paths: PASS, FAIL and STATE_MALFORMED take similar time (in-module timing) # median ms PASS 0.030 FAIL 0.030 STATE_MALFORMED 0.030 ratio 1.005
+ok - secret leak scan (with mint record): info and run print no tape, opening, tags, credential, permutation, labels or catalog # checked 5 secret values, credential, permutation, 70 labels, catalog order
+ok - zeroization (probe build): mask region is non-zero after S0 and all-zero after the verdict # 134 mask bytes: 131 non-zero before, 0 after
+# pass 14
+# fail 0

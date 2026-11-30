@@ -1,0 +1,7 @@
+{"profile":"ITPOK-UTF8-70F-64L-V1","command":"wrong","circuit_sha256":"fc3a54940de6f2a00a9a79cdc96da7de2144ad3046f13f6eb54be2cc47bde5f8","target":"wasm32-wasip1","H":70,"L":64,"T":64,"N":50050,"seed":"21","clock":1700000000,"network":false,"threat_model":"remote_endpoint_only"}
+{"step":"wrong_guess_blind","event_id":"75ab157da81a0126079b01d6fa348afc","wire":{"decision":"DENIED","reason":"ceremony_rejected"},"local":{"cause":"STATE_MALFORMED"}}
+{"step":"wrong_guess_one_symbol","event_id":"5378a5a4da261289912fb3ef4bac2175","wire":{"decision":"DENIED","reason":"ceremony_rejected"},"local":{"cause":"FAIL"}}
+{"step":"generic_denial_check","wire_responses":2,"wire_uniform":true}
+[PASS] wrong_guess_blind decision=DENIED reason=ceremony_rejected
+[PASS] wrong_guess_one_symbol decision=DENIED reason=ceremony_rejected
+[PASS] generic_denial wire_uniform=true

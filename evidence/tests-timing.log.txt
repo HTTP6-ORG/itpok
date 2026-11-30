@@ -1,0 +1,14 @@
+# info exits 0 and is ASCII only: 0 ms
+# info prints required public fields: 0 ms
+# info --json has exactly the whitelisted keys and correct key-space numbers: 0 ms
+# info contains no secret-shaped material (static scan): 1 ms
+# run: PASS, REPLAY/spent_record, generic denial, rate limit, slice: 0 ms
+# deterministic: same seed and clock give identical output: 268 ms
+# digest pin: a modified payload is refused before instantiation (exit 3): 50 ms
+# import allowlist: a module importing wasi random_get is refused (exit 3): 40 ms
+# import allowlist: a module importing wasix sock_open is refused (exit 3): 49 ms
+# export check: a module without the circuit exports is refused (exit 3): 37 ms
+# CI source-boundary byte markers are absent from the one-file circuit: 2 ms
+# constant-time verdict paths: PASS, FAIL and STATE_MALFORMED take similar time (in-module timing): 3240 ms
+# secret leak scan (with mint record): info and run print no tape, opening, tags, credential, permutation, labels or catalog: 2 ms
+# zeroization (probe build): mask region is non-zero after S0 and all-zero after the verdict: 45 ms
