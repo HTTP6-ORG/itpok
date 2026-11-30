@@ -4,6 +4,15 @@ This repository contains a single built demonstration circuit for ENI6MA's Infor
 
 Full derivations, theorems and references: [whitepaper/ITPOK-WHITEPAPER.md](whitepaper/ITPOK-WHITEPAPER.md) (PDF: [whitepaper/ITPOK-WHITEPAPER.pdf](whitepaper/ITPOK-WHITEPAPER.pdf)).
 
+## Citation
+
+The white paper is on Zenodo: [https://zenodo.org/records/24693000](https://zenodo.org/records/24693000).
+
+- Version DOI (this release): [10.5281/zenodo.24693000](https://doi.org/10.5281/zenodo.24693000)
+- Concept DOI (newest version): [10.5281/zenodo.24692999](https://doi.org/10.5281/zenodo.24692999)
+
+F. D. Rosario, L. G. Wang, O. Sulea, F. Perez, T. Elgamal, and L. Root, “Information-Theoretic Proof of Knowledge by Dynamic Fiber Projection”, Nov. 30, 2026, Academic Press. doi: [10.5281/zenodo.24693000](https://doi.org/10.5281/zenodo.24693000).
+
 ## Theory in brief
 
 ITPOK verifies a private credential relation by dynamic fiber projection and fresh masking. The circuit partitions a catalog of $N=50{,}050$ Unicode ranks into $H=70$ balanced fibers and requires $L=64$ masked residues per event. For an enrolled credential $`K=(k_1,\ldots,k_L)`$ and private bijection $`d\in S_H`$, each turn forms
