@@ -6,35 +6,39 @@ Full derivations, theorems and references: [whitepaper/ITPOK-WHITEPAPER.md](whit
 
 ## Theory in brief
 
-ITPOK verifies a private credential relation by dynamic fiber projection and fresh masking. The circuit partitions a catalog of $N=50{,}050$ Unicode ranks into $H=70$ balanced fibers and requires $L=64$ masked residues per event. For an enrolled credential $`K=(k_1,\ldots,k_L)`$ and private bijection $`d\in S_H`$, each turn forms
+ITPOK verifies a private credential relation by dynamic fiber projection and fresh masking. The circuit partitions a catalog of `N=50{,}050` Unicode ranks into `H=70` balanced fibers and requires `L=64` masked residues per event. For an enrolled credential `K=(k_1,\ldots,k_L)` and private bijection `d\in S_H`, each turn forms
 
 
-```math
-y_t=d(c_t(k_t)),\qquad z_t=(y_t+m_t)\bmod H,
-```
 
 
-where $`c_t`$ is the public frame projection and $`m_t`$ is an independent session mask. Acceptance requires every required turn to match and the calibration check to pass. There is no partial credit.
-
-Under uniform enrollment on the balanced catalog, and with a public view that discloses no rank-dependent information before the witness is committed, each complete response is uniform on a domain of size $H^L$. The single-event blind-forgery probability is therefore
+![Equation 1](whitepaper/eq/eq-01-0c6acfb5.png)
 
 
-```math
-\varepsilon_{\mathrm{blind}}=H^{-L}=70^{-64}\approx8.20\times10^{-119},
-\qquad
-\lambda_{\mathrm{blind}}=L\log_2 H=64\log_2 70\approx392.27\text{ bits}.
-```
 
 
-For at most $Q$ independent events with fresh masks, the union bound is
+where `c_t` is the public frame projection and `m_t` is an independent session mask. Acceptance requires every required turn to match and the calibration check to pass. There is no partial credit.
+
+Under uniform enrollment on the balanced catalog, and with a public view that discloses no rank-dependent information before the witness is committed, each complete response is uniform on a domain of size `H^L`. The single-event blind-forgery probability is therefore
 
 
-```math
-\Pr[\text{at least one forgery}]\le\min(1,Q\cdot 70^{-64}).
-```
 
 
-Ideal independent masks for calibration and response occupy $H+L=134$ residues and give an ideal joint guessing exponent $`134\log_2 70\approx821.32`$ bits. Static credential-and-bijection cardinality is $50{,}050^{64}\cdot 70!\approx6.92\times10^{400}$ (about $1{,}332$ bits). These are configuration counts and guessing bounds under the stated experiment. They are not estimates of wall-clock attack duration.
+![Equation 2](whitepaper/eq/eq-02-36beec18.png)
+
+
+
+
+For at most `Q` independent events with fresh masks, the union bound is
+
+
+
+
+![Equation 3](whitepaper/eq/eq-03-732c5819.png)
+
+
+
+
+Ideal independent masks for calibration and response occupy `H+L=134` residues and give an ideal joint guessing exponent `134\log_2 70\approx821.32` bits. Static credential-and-bijection cardinality is `50{,}050^{64}\cdot 70!\approx6.92\times10^{400}` (about `1{,}332` bits). These are configuration counts and guessing bounds under the stated experiment. They are not estimates of wall-clock attack duration.
 
 ## Why information-theoretic proofs differ from computational hardness
 
@@ -44,10 +48,10 @@ Information-theoretic authentication, in the line of Shannon's secrecy systems a
 
 ITPOK applies that premise to event-bound proof of knowledge inside a secure automated enclave:
 
-1. **Conditional unpredictability.** Theorem 1 of the white paper states that a correct complete response has probability $H^{-L}$ under the listed enrollment and disclosure assumptions. The bound holds for an adversary with unrestricted classical, quantum or AI-assisted computation that is limited to the classical query interface.
-2. **Independence from number-theoretic hardness.** The acceptance predicate uses private projection, modular addition in $`\mathbb Z_{70}`$ and equality. It exposes no RSA modulus and no public discrete-logarithm instance. Progress on factoring or elliptic-curve discrete logarithms does not change the conditional distribution of the private response.
+1. **Conditional unpredictability.** Theorem 1 of the white paper states that a correct complete response has probability `H^{-L}` under the listed enrollment and disclosure assumptions. The bound holds for an adversary with unrestricted classical, quantum or AI-assisted computation that is limited to the classical query interface.
+2. **Independence from number-theoretic hardness.** The acceptance predicate uses private projection, modular addition in `\mathbb Z_{70}` and equality. It exposes no RSA modulus and no public discrete-logarithm instance. Progress on factoring or elliptic-curve discrete logarithms does not change the conditional distribution of the private response.
 3. **Fresh masking across events.** Theorem 2 gives perfect secrecy of the ideally masked residue vector relative to the unmasked private vector. Independently refreshed masks keep captured prior transcripts from fixing the next valid witness.
-4. **Classical interface vs coherent search.** A remote claimant, including a quantum computer, submits classical witnesses to single-use events. Grover-style coherent search of a fixed target does not apply to that interface; the operative aggregate bound remains $Q\cdot 70^{-64}$.
+4. **Classical interface vs coherent search.** A remote claimant, including a quantum computer, submits classical witnesses to single-use events. Grover-style coherent search of a fixed target does not apply to that interface; the operative aggregate bound remains `Q\cdot 70^{-64}`.
 
 The implication for system design is scoped: where the enclave withholds enrollment and mask state and enforces the classical, single-use interface, the core guessing guarantee does not depend on the future efficiency of cryptanalysis. Computational cryptography remains necessary for other goals (public verifiability, transferable signatures, key exchange over open channels). ITPOK addresses private, event-bound witness verification under an information restriction. The two traditions answer different security experiments; for the experiment ITPOK defines, the information-theoretic bound is the stronger type of guarantee because it does not rest on a conjectured computational lower bound.
 
@@ -67,7 +71,7 @@ Hardening controls that the circuit and the production design enforce:
 6. **Atomic consumption.** The production design retires the event before any protected effect is applied, so a consumed witness cannot authorize a second operation.
 7. **Binary integrity.** The harness loads a digest-pinned WebAssembly module (`wasm32-wasip1`). The published digests in `SHA256SUMS` and `MANIFEST.json` are the check for that artifact.
 
-The bound $\Pr[\text{acceptance}]\le Q\cdot 70^{-64}$ holds for a remote endpoint that withholds enrollment and mask state and that exposes only the classical query interface above. This repository's runnable file is a mechanism demonstration: it embeds synthetic enrollment so the acceptance, replay and refusal paths can be reproduced. A hardened endpoint does not ship those secrets with the public artifact.
+The bound `\Pr[\text{acceptance}]\le Q\cdot 70^{-64}` holds for a remote endpoint that withholds enrollment and mask state and that exposes only the classical query interface above. This repository's runnable file is a mechanism demonstration: it embeds synthetic enrollment so the acceptance, replay and refusal paths can be reproduced. A hardened endpoint does not ship those secrets with the public artifact.
 
 ## Contents
 
@@ -76,7 +80,7 @@ The bound $\Pr[\text{acceptance}]\le Q\cdot 70^{-64}$ holds for a remote endpoin
 | `payload/itpok-circuit.mjs` | The circuit: a Node.js harness with built-in modules only, embedding a digest-pinned WebAssembly module (`wasm32-wasip1`) |
 | `payload/MANIFEST.json` | Public facts about the build: digests, sizes, target, imports and exports, profile parameters |
 | `evidence/` | The logs recorded at build time: `info` (text and JSON), the `pass`, `replay`, `wrong` and `run` scenarios, TAP test results and timings, `PROOF.md`, and the circuit's sha256 |
-| `whitepaper/ITPOK-WHITEPAPER.md` | White paper Markdown (GitHub `$` / `$$` math), with figures `itpok-architecture.png` and `itpok-exponents.png` |
+| `whitepaper/ITPOK-WHITEPAPER.md` | White paper Markdown (GitHub `` / ``` math), with figures `itpok-architecture.png` and `itpok-exponents.png` |
 | `whitepaper/ITPOK-WHITEPAPER.pdf` | Same white paper as PDF (18 pages) |
 | `SHA256SUMS` | sha256 of every other file in the repository |
 
@@ -104,16 +108,16 @@ Add `--json` to any run command for JSON lines. Exit code 0 means that every che
 
 ## What the demonstration shows
 
-- **Acceptance.** The holder's prover answers 64 frames, each with a masked residue in $`\mathbb Z_{70}`$, and the verifier accepts. The event is then SPENT and its masks are zeroized.
+- **Acceptance.** The holder's prover answers 64 frames, each with a masked residue in `\mathbb Z_{70}`, and the verifier accepts. The event is then SPENT and its masks are zeroized.
 - **Single use.** Presenting the same witness again returns `REPLAY`. Presenting it to a new event is refused, because the frames and masks are fresh.
 - **Refusal.** A blind guess and a guess with one symbol wrong are both refused with the same wire token, `DENIED / ceremony_rejected`, so the cause is not revealed.
 - **Rate limiting.** After three failures the holder receives `RATE_LIMITED`.
 - **Slice.** In a one-turn test instance, exactly 1 of the 70 candidate residues is accepted.
-- **Key-space figures.** `info` prints the online bound, $70^{-64}=2^{-392.27}$ per event, alongside the sizes of the offline search spaces.
+- **Key-space figures.** `info` prints the online bound, `70^{-64}=2^{-392.27}` per event, alongside the sizes of the offline search spaces.
 
 ## Threat model
 
-The bound $\Pr[\text{acceptance}]\le Q\cdot 70^{-64}$ over $Q$ presentations is information-theoretic under a **remote-endpoint-only** model. In that model the adversary can request events and submit witnesses to a verifier it cannot inspect, and it may use unlimited classical, quantum or AI-assisted computation. The bound does not depend on factoring, discrete logarithms or any other hardness assumption.
+The bound `\Pr[\text{acceptance}]\le Q\cdot 70^{-64}` over `Q$ presentations is information-theoretic under a **remote-endpoint-only** model. In that model the adversary can request events and submit witnesses to a verifier it cannot inspect, and it may use unlimited classical, quantum or AI-assisted computation. The bound does not depend on factoring, discrete logarithms or any other hardness assumption.
 
 The following are outside the model, and each defeats the bound:
 
