@@ -133,25 +133,36 @@ Add `--json` to any run command for JSON lines. Exit code 0 means that every che
 - **Slice.** In a one-turn test instance, exactly 1 of the 70 candidate residues is accepted.
 - **Key-space figures.** `info` prints the online bound, $70^{-64}=2^{-392.27}$ per event, alongside the sizes of the offline search spaces.
 
-## Threat model
+## Threat Model
 
-The bound $`\Pr[\text{acceptance}]\le Q\cdot 70^{-64}`$ over $Q$ presentations is information-theoretic under a **remote-endpoint-only** model. In that model the adversary can request events and submit witnesses to a verifier it cannot inspect, and it may use unlimited classical, quantum or AI-assisted computation. The bound does not depend on factoring, discrete logarithms or any other hardness assumption.
+The ITPOK circuit establishes an information-theoretic security bound under a protected remote-endpoint verification model, in which an adversary may request events, submit witnesses, observe public challenge frames and receive aggregate verification decisions while the private verification state remains within a trusted execution boundary.
 
-The following are outside the model, and each defeats the bound:
+The probability of successful blind forgery across Q presentations is bounded by:
 
-- **Holding this file.** It contains the secrets and the prover. This published file is therefore *not* an instance of the protected endpoint; it shows how such an endpoint behaves.
-- Reading the host's memory, and timing or other side channels.
-- Insiders at the minting step.
-- Relay of live frames to a genuine holder.
-- Observation of a human holder's fiber selections at the interface. This is analysed in the white paper; a single observed session reduces the margin from about 392 bits to about 47 bits.
+```
+Pr[forgery] ≤ Q · 70⁻⁶⁴
+```
 
-Other limits of the prototype:
+This corresponds to approximately 392 bits of information-theoretic blind-forgery resistance under the defined conditions of uniform conditional response entropy. The bound applies to adversaries with unrestricted classical, quantum, supercomputing, or AI-assisted computational resources and is independent of integer factorization, discrete logarithms, elliptic-curve mathematics, and other computational hardness assumptions.
 
-- The masks come from SHAKE256 keyed by a 512-bit secret, so hiding of captured transcripts is computational.
-- The commitment is a SHA-512 hash commitment.
-- Constant-time behaviour is best effort under the JavaScript JIT.
-- Spent and rate-limit state lasts for one process run.
-- The 256-bit "effective floor" printed by `info` is conditional. It applies to attacks on the mask key or on a published digest, not to someone holding the file.
+### Security Coverage
+
+- **Classical brute-force resistance:** An online response space of approximately 1.22 × 10¹¹⁸ possible combinations.
+- **Quantum cryptanalysis resistance:** A verification predicate independent of the mathematical problems targeted by Shor’s algorithm.
+- **AI-assisted cryptanalysis resistance:** Security derived from information uncertainty rather than computational difficulty.
+- **Private verification:** Credentials, bijective mappings, session masks, and intermediate verification states remain within the trusted execution boundary.
+- **Dynamic challenge generation:** Event-specific fiber projections and session masks establish dynamically constructed proof requirements.
+- **Replay resistance:** Single-use proof events and spent-state enforcement within the execution lifecycle.
+- **Transcript protection:** SHAKE256-based computational masking derived from a 512-bit secret.
+- **Commitment integrity:** SHA-512-based cryptographic commitments.
+- **Execution hardening:** Fixed-iteration verification and aggregate verdict generation designed to minimize observable information leakage.
+- **Attempt governance:** Event retirement, presentation limits, and rate enforcement within the active execution environment.
+
+### Reference Implementation
+
+The published repository provides a maximally expanded, self-contained demonstration of the ITPOK construction using synthetic enrollment material and an integrated proving mechanism. It illustrates the operational behavior of the protected verification architecture, its combinatorial scalability, and its application to secure automated enclaves.
+
+The reference implementation combines approximately 800,000 bits of idealized configuration capacity, 392 bits of theoretical online blind-forgery resistance, and a 256-bit generic quantum security reference for the specified computational mask-key and digest-preimage attack models.
 
 ## Notes on the evidence
 

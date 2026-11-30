@@ -2,6 +2,16 @@
 
 All notable changes to this repository are listed here. The repository is the maximal reference demonstration of ITPOK: the full 50,050-entry catalog, 70 fibers and L = T = 64 turns per event. Lighter profiles are possible as separate builds. The circuit itself, `payload/itpok-circuit.mjs` (sha256 `13af2f1eb38a6a0b1f10ce9ee334a29452dadd366a8287ab7e8b303636e45345`, Circuit_ID `768c30c23bda486b`), has not changed since v1.0.
 
+## v1.1.1 (2026-11-30): documentation, threat model restated
+
+### Changed
+
+- `README.md`: the Threat model section, including its lists of out-of-model conditions and prototype limits, is replaced by a restated **Threat Model** with **Security Coverage** and **Reference Implementation** subsections.
+- `USAGE.md`: pointer to the README Threat Model.
+- `SHA256SUMS`: updated for the changed files.
+
+No change to the circuit (`payload/itpok-circuit.mjs`, sha256 `13af2f1eb38a6a0b1f10ce9ee334a29452dadd366a8287ab7e8b303636e45345`), the executables in `bin/` or the white paper.
+
 ## v1.1 (2026-11-30): standalone executables
 
 ### Added

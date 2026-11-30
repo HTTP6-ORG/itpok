@@ -7,6 +7,8 @@ The circuit can be run in two ways:
 
 This repository is the **maximal reference demonstration** of ITPOK: the full 50,050-entry catalog, 70 fibers and L = T = 64 turns per event, with the whole catalog and enrolment embedded in every build. Lighter profiles (smaller catalogs or fewer turns) are possible as separate builds.
 
+The security model and its coverage are set out in the README under [Threat Model](README.md#threat-model).
+
 Both forms run the same circuit, `ITPOK-UTF8-70F-64L-V1`, Circuit_ID `768c30c23bda486b`, and produce the same output.
 
 > **Demo-secrets warning.** Every form of the circuit, including each executable in `bin/`, embeds the synthetic enrolment (credential, fiber permutation, catalog, commitment opening and DRBG keys). These values are public. The circuit demonstrates the mechanism and protects nothing. Never use it to authenticate a real person, account or transaction.
